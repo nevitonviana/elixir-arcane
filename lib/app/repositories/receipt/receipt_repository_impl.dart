@@ -1,0 +1,113 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_storage/firebase_storage.dart';
+
+import '../../core/exeptions/data_exception.dart';
+import '../../core/helpes/constants.dart';
+import '../../core/result.dart';
+import '../../models/recipe_model.dart';
+import 'receipt_repository.dart';
+
+class ReceiptRepositoryImpl implements ReceiptRepository {
+  final FirebaseFirestore _firestore;
+  final FirebaseStorage _storage;
+
+  ReceiptRepositoryImpl({
+    required FirebaseFirestore firestore,
+    required FirebaseStorage storage,
+  }) : _firestore = firestore,
+       _storage = storage;
+
+  @override
+  Future<Result<List<RecipeModel>>> getReceipts() async {
+    try {
+      final result = await _firestore.collection(Constants.DRINKSRECEIPTFIREBASE).get();
+      final resultMap = result.docs
+          .map<RecipeModel>((e) => RecipeModel.fromMap(e.data()))
+          .toList();
+      return Success(resultMap);
+    } on FirebaseException catch (e) {
+      if (e.code == 'permission-denied' || e.code == 'unauthenticated') {
+        return Failure(DataException(message: 'Permissão negada'));
+      } else if (e.code == 'already-exists') {
+        return Failure(DataException(message: 'Receita já existe'));
+      } else if (e.code == 'unavailable') {
+        return Failure(DataException(message: 'Serviço indisponível'));
+      }
+      return Failure(DataException(message: 'Erro ao buscar receitas'));
+    } catch (e) {
+      return Failure(DataException(message: 'Erro ao buscar receitas'));
+    }
+  }
+
+  @override
+  Future<Result<Unit>> addReceipt(RecipeModel recipe) async {
+    try {
+      _storage.ref().child(recipe.image.toString());
+      await _firestore.collection(Constants.DRINKSRECEIPTFIREBASE).add(recipe.toMap());
+      return successOfUnit();
+    } on FirebaseException catch (e) {
+      if (e.code == 'permission-denied' || e.code == 'unauthenticated') {
+        return Failure(DataException(message: 'Permissão negada'));
+      } else if (e.code == 'already-exists') {
+        return Failure(DataException(message: 'Receita já existe'));
+      } else if (e.code == 'unavailable') {
+        return Failure(DataException(message: 'Serviço indisponível'));
+      } else if (e.code == 'cancelled') {
+        return Failure(DataException(message: 'Operação cancelada'));
+      }
+      return Failure(DataException(message: 'Erro ao adicionar receita'));
+    } catch (e) {
+      return Failure(DataException(message: 'Erro ao adicionar receita'));
+    }
+  }
+
+  @override
+  Future<Result<Unit>> updateReceipt(RecipeModel recipe) async {
+    try {
+      if (recipe.image != null && recipe.image!.isNotEmpty) {
+        _storage.ref().child(recipe.image.toString());
+      }
+      await _firestore
+          .collection(Constants.DRINKSRECEIPTFIREBASE)
+          .doc(recipe.id)
+          .update(recipe.toMap());
+      return successOfUnit();
+    } on FirebaseException catch (e) {
+      if (e.code == 'permission-denied' || e.code == 'unauthenticated') {
+        return Failure(DataException(message: 'Permissão negada'));
+      } else if (e.code == 'unavailable') {
+        return Failure(DataException(message: 'Serviço indisponível'));
+      } else if (e.code == 'cancelled') {
+        return Failure(DataException(message: 'Operação cancelada'));
+      }
+      return Failure(DataException(message: 'Erro ao atualizar receita'));
+    } catch (e) {
+      return Failure(DataException(message: 'Erro ao atualizar receita'));
+    }
+  }
+
+  @override
+  Future<Result<Unit>> deleteReceipt(RecipeModel recipe) async {
+    try {
+      if (recipe.image != null && recipe.image!.isNotEmpty) {
+        await _storage.ref().child(recipe.image.toString()).delete();
+      }
+      await _firestore
+          .collection(Constants.DRINKSRECEIPTFIREBASE)
+          .doc(recipe.id)
+          .delete();
+      return successOfUnit();
+    } on FirebaseException catch (e) {
+      if (e.code == 'permission-denied' || e.code == 'unauthenticated') {
+        return Failure(DataException(message: 'Permissão negada'));
+      } else if (e.code == 'unavailable') {
+        return Failure(DataException(message: 'Serviço indisponível'));
+      } else if (e.code == 'cancelled') {
+        return Failure(DataException(message: 'Operação cancelada'));
+      }
+      return Failure(DataException(message: 'Erro ao deletar receita'));
+    } catch (e) {
+      return Failure(DataException(message: 'Erro ao deletar receita'));
+    }
+  }
+}
