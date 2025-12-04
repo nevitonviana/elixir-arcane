@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
-import '../../core/exeptions/data_exception.dart';
+import '../../core/exceptions/data_exceptions.dart';
 import '../../core/result.dart';
 import 'user_repository.dart';
 
@@ -16,14 +16,14 @@ class UserRepositoryImpl implements UserRepository {
       return successOfUnit();
     } on FirebaseAuthException catch (e) {
       if (e.code == 'user-not-found') {
-        return Failure(DataException(message: 'Usuario não encontrado'));
+        return Failure(DataExceptions(message: 'Usuario não encontrado'));
       } else if (e.code == 'wrong-password') {
-        return Failure(DataException(message: 'Senha incorreta'));
+        return Failure(DataExceptions(message: 'Senha incorreta'));
       } else {
-        return Failure(DataException(message: 'Erro ao fazer login'));
+        return Failure(DataExceptions(message: 'Erro ao fazer login'));
       }
     } catch (e) {
-      return Failure(DataException(message: 'Erro ao fazer login'));
+      return Failure(DataExceptions(message: 'Erro ao fazer login'));
     }
   }
 
@@ -34,14 +34,14 @@ class UserRepositoryImpl implements UserRepository {
       return successOfUnit();
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
-        return Failure(DataException(message: 'Senha fraca'));
+        return Failure(DataExceptions(message: 'Senha fraca'));
       } else if (e.code == 'email-already-in-use') {
-        return Failure(DataException(message: 'Email já em uso'));
+        return Failure(DataExceptions(message: 'Email já em uso'));
       } else {
-        return Failure(DataException(message: 'Erro ao cadastrar usuário'));
+        return Failure(DataExceptions(message: 'Erro ao cadastrar usuário'));
       }
     } catch (e) {
-      throw Failure(DataException(message: 'Erro ao cadastrar usuário'));
+      return Failure(DataExceptions(message: 'Erro ao cadastrar usuário'));
     }
   }
 
@@ -52,12 +52,12 @@ class UserRepositoryImpl implements UserRepository {
       return successOfUnit();
     } on FirebaseAuthException catch (e) {
       if (e.code == 'user-not-found') {
-        return Failure(DataException(message: 'Usuario não encontrado'));
+        return Failure(DataExceptions(message: 'Usuario não encontrado'));
       } else {
-        return Failure(DataException(message: 'Erro ao fazer logout'));
+        return Failure(DataExceptions(message: 'Erro ao fazer logout'));
       }
     } catch (e) {
-      return Failure(DataException(message: 'Erro ao fazer logout'));
+      return Failure(DataExceptions(message: 'Erro ao fazer logout'));
     }
   }
 }

@@ -1,5 +1,5 @@
 // test/data/repositories/user_repository_impl_test.dart
-import 'package:elixir_arcane/app/core/exeptions/data_exception.dart';
+import 'package:elixir_arcane/app/core/exceptions/data_exceptions.dart';
 import 'package:elixir_arcane/app/core/result.dart';
 import 'package:elixir_arcane/app/repositories/user/user_repository_impl.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,8 +59,8 @@ void main() {
       // Assert
       expect(result, isA<Failure<Unit>>());
       final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataException>());
-      expect((failure.error as DataException).message, 'Usuario não encontrado');
+      expect(failure.error, isA<DataExceptions>());
+      expect((failure.error as DataExceptions).message, 'Usuario não encontrado');
     });
 
     test('should return Failure with "Senha incorreta" when wrong-password', () async {
@@ -79,8 +79,8 @@ void main() {
       // Assert
       expect(result, isA<Failure<Unit>>());
       final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataException>());
-      expect((failure.error as DataException).message, 'Senha incorreta');
+      expect(failure.error, isA<DataExceptions>());
+      expect((failure.error as DataExceptions).message, 'Senha incorreta');
     });
 
     test('should return Failure with "Erro ao fazer login" for other FirebaseAuthException', () async {
@@ -99,8 +99,8 @@ void main() {
       // Assert
       expect(result, isA<Failure<Unit>>());
       final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataException>());
-      expect((failure.error as DataException).message, 'Erro ao fazer login');
+      expect(failure.error, isA<DataExceptions>());
+      expect((failure.error as DataExceptions).message, 'Erro ao fazer login');
     });
 
     test('should return Failure with "Erro ao fazer login" for generic exception', () async {
@@ -116,8 +116,8 @@ void main() {
       // Assert
       expect(result, isA<Failure<Unit>>());
       final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataException>());
-      expect((failure.error as DataException).message, 'Erro ao fazer login');
+      expect(failure.error, isA<DataExceptions>());
+      expect((failure.error as DataExceptions).message, 'Erro ao fazer login');
     });
   });
 
@@ -160,8 +160,8 @@ void main() {
       // Assert
       expect(result, isA<Failure<Unit>>());
       final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataException>());
-      expect((failure.error as DataException).message, 'Senha fraca');
+      expect(failure.error, isA<DataExceptions>());
+      expect((failure.error as DataExceptions).message, 'Senha fraca');
     });
 
     test('should return Failure with "Email já em uso" when email-already-in-use', () async {
@@ -180,8 +180,8 @@ void main() {
       // Assert
       expect(result, isA<Failure<Unit>>());
       final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataException>());
-      expect((failure.error as DataException).message, 'Email já em uso');
+      expect(failure.error, isA<DataExceptions>());
+      expect((failure.error as DataExceptions).message, 'Email já em uso');
     });
 
     test('should return Failure with "Erro ao cadastrar usuário" for other FirebaseAuthException', () async {
@@ -200,8 +200,8 @@ void main() {
       // Assert
       expect(result, isA<Failure<Unit>>());
       final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataException>());
-      expect((failure.error as DataException).message, 'Erro ao cadastrar usuário');
+      expect(failure.error, isA<DataExceptions>());
+      expect((failure.error as DataExceptions).message, 'Erro ao cadastrar usuário');
     });
   });
 
@@ -228,8 +228,8 @@ void main() {
       // Assert
       expect(result, isA<Failure<Unit>>());
       final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataException>());
-      expect((failure.error as DataException).message, 'Erro ao fazer logout');
+      expect(failure.error, isA<DataExceptions>());
+      expect((failure.error as DataExceptions).message, 'Erro ao fazer logout');
     });
   });
 }

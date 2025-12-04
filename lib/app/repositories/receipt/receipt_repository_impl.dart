@@ -1,8 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
-import '../../core/exeptions/data_exception.dart';
-import '../../core/helpes/constants.dart';
+
+import '../../core/exceptions/data_exceptions.dart';
+import '../../core/helpers/constants.dart';
 import '../../core/result.dart';
 import '../../models/recipe_model.dart';
 import 'receipt_repository.dart';
@@ -27,15 +28,15 @@ class ReceiptRepositoryImpl implements ReceiptRepository {
       return Success(resultMap);
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied' || e.code == 'unauthenticated') {
-        return Failure(DataException(message: 'Permissão negada'));
+        return Failure(DataExceptions(message: 'Permissão negada'));
       } else if (e.code == 'already-exists') {
-        return Failure(DataException(message: 'Receita já existe'));
+        return Failure(DataExceptions(message: 'Receita já existe'));
       } else if (e.code == 'unavailable') {
-        return Failure(DataException(message: 'Serviço indisponível'));
+        return Failure(DataExceptions(message: 'Serviço indisponível'));
       }
-      return Failure(DataException(message: 'Erro ao buscar receitas'));
+      return Failure(DataExceptions(message: 'Erro ao buscar receitas'));
     } catch (e) {
-      return Failure(DataException(message: 'Erro ao buscar receitas'));
+      return Failure(DataExceptions(message: 'Erro ao buscar receitas'));
     }
   }
 
@@ -47,17 +48,17 @@ class ReceiptRepositoryImpl implements ReceiptRepository {
       return successOfUnit();
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied' || e.code == 'unauthenticated') {
-        return Failure(DataException(message: 'Permissão negada'));
+        return Failure(DataExceptions(message: 'Permissão negada'));
       } else if (e.code == 'already-exists') {
-        return Failure(DataException(message: 'Receita já existe'));
+        return Failure(DataExceptions(message: 'Receita já existe'));
       } else if (e.code == 'unavailable') {
-        return Failure(DataException(message: 'Serviço indisponível'));
+        return Failure(DataExceptions(message: 'Serviço indisponível'));
       } else if (e.code == 'cancelled') {
-        return Failure(DataException(message: 'Operação cancelada'));
+        return Failure(DataExceptions(message: 'Operação cancelada'));
       }
-      return Failure(DataException(message: 'Erro ao adicionar receita'));
+      return Failure(DataExceptions(message: 'Erro ao adicionar receita'));
     } catch (e) {
-      return Failure(DataException(message: 'Erro ao adicionar receita'));
+      return Failure(DataExceptions(message: 'Erro ao adicionar receita'));
     }
   }
 
@@ -74,15 +75,15 @@ class ReceiptRepositoryImpl implements ReceiptRepository {
       return successOfUnit();
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied' || e.code == 'unauthenticated') {
-        return Failure(DataException(message: 'Permissão negada'));
+        return Failure(DataExceptions(message: 'Permissão negada'));
       } else if (e.code == 'unavailable') {
-        return Failure(DataException(message: 'Serviço indisponível'));
+        return Failure(DataExceptions(message: 'Serviço indisponível'));
       } else if (e.code == 'cancelled') {
-        return Failure(DataException(message: 'Operação cancelada'));
+        return Failure(DataExceptions(message: 'Operação cancelada'));
       }
-      return Failure(DataException(message: 'Erro ao atualizar receita'));
+      return Failure(DataExceptions(message: 'Erro ao atualizar receita'));
     } catch (e) {
-      return Failure(DataException(message: 'Erro ao atualizar receita'));
+      return Failure(DataExceptions(message: 'Erro ao atualizar receita'));
     }
   }
 
@@ -99,15 +100,15 @@ class ReceiptRepositoryImpl implements ReceiptRepository {
       return successOfUnit();
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied' || e.code == 'unauthenticated') {
-        return Failure(DataException(message: 'Permissão negada'));
+        return Failure(DataExceptions(message: 'Permissão negada'));
       } else if (e.code == 'unavailable') {
-        return Failure(DataException(message: 'Serviço indisponível'));
+        return Failure(DataExceptions(message: 'Serviço indisponível'));
       } else if (e.code == 'cancelled') {
-        return Failure(DataException(message: 'Operação cancelada'));
+        return Failure(DataExceptions(message: 'Operação cancelada'));
       }
-      return Failure(DataException(message: 'Erro ao deletar receita'));
+      return Failure(DataExceptions(message: 'Erro ao deletar receita'));
     } catch (e) {
-      return Failure(DataException(message: 'Erro ao deletar receita'));
+      return Failure(DataExceptions(message: 'Erro ao deletar receita'));
     }
   }
 }

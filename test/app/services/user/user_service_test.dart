@@ -1,8 +1,8 @@
-import 'package:elixir_arcane/app/core/exeptions/data_exception.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'package:elixir_arcane/app/core/result.dart';
+import 'package:elixir_arcane/app/core/exceptions/data_exceptions.dart';
 import 'package:elixir_arcane/app/repositories/user/user_repository.dart';
 import 'package:elixir_arcane/app/services/user/user_service_impl.dart';
 
@@ -39,7 +39,7 @@ void main() {
 
     test('should delegate login call to repository and return Failure', () async {
       // Arrange
-      final expectedResult = Failure<Unit>(DataException(message: 'Login failed'));
+      final expectedResult = Failure<Unit>(DataExceptions(message: 'Login failed'));
       when(() => mockUserRepository.login(testEmail, testPassword))
           .thenAnswer((_) async => expectedResult);
 
@@ -88,7 +88,7 @@ void main() {
     test('should delegate register call to repository and return Failure', () async {
       // Arrange
       final expectedResult = Failure<Unit>(
-          DataException(message: 'Email already in use')
+          DataExceptions(message: 'Email already in use')
       );
       when(() => mockUserRepository.register(testEmail, testPassword))
           .thenAnswer((_) async => expectedResult);
@@ -120,7 +120,7 @@ void main() {
 
     test('should delegate logout call to repository and return Failure', () async {
       // Arrange
-      final expectedResult = Failure<Unit>(DataException(message: 'Logout failed'));
+      final expectedResult = Failure<Unit>(DataExceptions(message: 'Logout failed'));
       when(() => mockUserRepository.logout())
           .thenAnswer((_) async => expectedResult);
 
@@ -226,7 +226,7 @@ void main() {
 
       when(() => mockUserRepository.login(email, password))
           .thenAnswer((_) async => Failure<Unit>(
-          DataException(message: 'Login failed')
+          DataExceptions(message: 'Login failed')
       ));
 
       when(() => mockUserRepository.logout())
