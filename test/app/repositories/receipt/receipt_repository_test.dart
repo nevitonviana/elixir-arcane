@@ -52,7 +52,7 @@ void main() {
     return RecipeModel(
       id: id ?? 'test-id-123',
       name: name ?? 'Test Recipe',
-      items: items ?? ['Ingredient 1', 'Ingredient 2'],
+      ingredients: items ?? ['Ingredient 1', 'Ingredient 2'],
       preparationMethod: preparationMethod ?? 'Mix everything',
       image: image,
       decoration: decoration,
@@ -99,7 +99,7 @@ void main() {
       final recipe = const RecipeModel(
         id: 'test-1',
         name: 'Test Recipe',
-        items: ['item1'],
+        ingredients: ['item1'],
         preparationMethod: null,
         image: null,
         decoration: null,
@@ -326,7 +326,7 @@ void main() {
       final recipe = const RecipeModel(
         id: 'empty-items',
         name: 'Empty Items Recipe',
-        items: [], // Lista vazia
+        ingredients: [], // Lista vazia
         preparationMethod: null,
         image: null,
         decoration: null,
@@ -341,7 +341,7 @@ void main() {
       expect(result, isA<Success<List<RecipeModel>>>());
 
       final success = result as Success<List<RecipeModel>>;
-      expect(success.value[0].items, isEmpty);
+      expect(success.value[0].ingredients, isEmpty);
     });
 
     test('should handle recipe with special characters in name', () async {
@@ -349,7 +349,7 @@ void main() {
       final recipe = const RecipeModel(
         id: 'special-chars',
         name: 'Receita com Ç e Á é ã',
-        items: ['item1'],
+        ingredients: ['item1'],
         preparationMethod: 'Método especial',
         image: null,
         decoration: null,

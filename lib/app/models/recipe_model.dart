@@ -1,7 +1,7 @@
 class RecipeModel {
   final String id;
   final String name;
-  final List<String> items;
+  final List<String> ingredients;
   final String? preparationMethod;
   final String? image;
   final String? decoration;
@@ -10,7 +10,7 @@ class RecipeModel {
   const RecipeModel({
     required this.id,
     required this.name,
-    required this.items,
+    required this.ingredients,
     this.preparationMethod,
     this.image,
     this.decoration,
@@ -19,7 +19,7 @@ class RecipeModel {
   @override
   String toString() {
     return 'RecipeModel{'
-        ' id: $id,' ' name: $name,' ' items: $items,' ' preparationMethod: $preparationMethod,' ' image: $image,' ' decoration: $decoration,' '}';
+        ' id: $id,' ' name: $name,' ' items: $ingredients,' ' preparationMethod: $preparationMethod,' ' image: $image,' ' decoration: $decoration,' '}';
   }
 
   RecipeModel copyWith({
@@ -33,7 +33,7 @@ class RecipeModel {
     return RecipeModel(
       id: id ?? this.id,
       name: name ?? this.name,
-      items: items ?? this.items,
+      ingredients: items ?? this.ingredients,
       preparationMethod: preparationMethod ?? this.preparationMethod,
       image: image ?? this.image,
       decoration: decoration ?? this.decoration,
@@ -44,7 +44,7 @@ class RecipeModel {
     return {
       'id': id,
       'name': name,
-      'items': items,
+      'items': ingredients,
       'preparationMethod': preparationMethod,
       'image': image,
       'decoration': decoration,
@@ -55,7 +55,7 @@ class RecipeModel {
     return RecipeModel(
       id: map['id']?.toString() ?? '',
       name: map['name']?.toString() ?? '',
-      items: List<String>.from(map['items'] ?? []),
+      ingredients: List<String>.from(map['items'] ?? []),
       preparationMethod: map['preparationMethod']?.toString(),
       image: map['image']?.toString(),
       decoration: map['decoration']?.toString(),
