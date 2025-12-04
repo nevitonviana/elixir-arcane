@@ -1,0 +1,9 @@
+import '../../core/result.dart';
+
+abstract class UserService {
+  Future<Result<Unit>> login(String email, String password);
+
+  Future<Result<Unit>> register(String email, String password);
+
+  Future<Result<Unit>> logout();
+}
