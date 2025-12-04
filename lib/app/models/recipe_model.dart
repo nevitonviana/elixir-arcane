@@ -6,7 +6,7 @@ class RecipeModel {
   final String? image;
   final String? decoration;
 
-  //<editor-fold desc="Data Methods">
+
   const RecipeModel({
     required this.id,
     required this.name,
@@ -16,17 +16,10 @@ class RecipeModel {
     this.decoration,
   });
 
-
   @override
   String toString() {
-    return 'RecipeModel{' +
-        ' id: $id,' +
-        ' name: $name,' +
-        ' items: $items,' +
-        ' preparationMethod: $preparationMethod,' +
-        ' image: $image,' +
-        ' decoration: $decoration,' +
-        '}';
+    return 'RecipeModel{'
+        ' id: $id,' ' name: $name,' ' items: $items,' ' preparationMethod: $preparationMethod,' ' image: $image,' ' decoration: $decoration,' '}';
   }
 
   RecipeModel copyWith({
@@ -60,14 +53,12 @@ class RecipeModel {
 
   factory RecipeModel.fromMap(Map<String, dynamic> map) {
     return RecipeModel(
-      id: map['id'] as String,
-      name: map['name'] as String,
-      items: map['items'] as List<String>,
-      preparationMethod: map['preparationMethod'] as String,
-      image: map['image'] as String,
-      decoration: map['decoration'] as String,
+      id: map['id']?.toString() ?? '',
+      name: map['name']?.toString() ?? '',
+      items: List<String>.from(map['items'] ?? []),
+      preparationMethod: map['preparationMethod']?.toString(),
+      image: map['image']?.toString(),
+      decoration: map['decoration']?.toString(),
     );
   }
-
-  //</editor-fold>
 }

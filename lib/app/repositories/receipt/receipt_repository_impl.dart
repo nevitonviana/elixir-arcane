@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
-
 import '../../core/exceptions/data_exceptions.dart';
 import '../../core/helpers/constants.dart';
 import '../../core/result.dart';
@@ -43,7 +42,9 @@ class ReceiptRepositoryImpl implements ReceiptRepository {
   @override
   Future<Result<Unit>> addReceipt(RecipeModel recipe) async {
     try {
-      _storage.ref().child(recipe.image.toString());
+      if (recipe.image != null && recipe.image!.isNotEmpty) {
+        _storage.ref().child(recipe.image.toString());
+      }
       await _firestore.collection(Constants.DRINKSRECEIPTFIREBASE).add(recipe.toMap());
       return successOfUnit();
     } on FirebaseException catch (e) {
