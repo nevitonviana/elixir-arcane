@@ -16,14 +16,14 @@ class UserRepositoryImpl implements UserRepository {
       return successOfUnit();
     } on FirebaseAuthException catch (e) {
       if (e.code == 'user-not-found') {
-        throw Failure(DataException(message: 'Usuario não encontrado'));
+        return Failure(DataException(message: 'Usuario não encontrado'));
       } else if (e.code == 'wrong-password') {
-        throw Failure(DataException(message: 'Senha incorreta'));
+        return Failure(DataException(message: 'Senha incorreta'));
       } else {
-        throw Failure(DataException(message: 'Erro ao fazer login'));
+        return Failure(DataException(message: 'Erro ao fazer login'));
       }
     } catch (e) {
-      throw Failure(DataException(message: 'Erro ao fazer login'));
+      return Failure(DataException(message: 'Erro ao fazer login'));
     }
   }
 
@@ -34,11 +34,11 @@ class UserRepositoryImpl implements UserRepository {
       return successOfUnit();
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
-        throw Failure(DataException(message: 'Senha fraca'));
+        return Failure(DataException(message: 'Senha fraca'));
       } else if (e.code == 'email-already-in-use') {
-        throw Failure(DataException(message: 'Email já em uso'));
+        return Failure(DataException(message: 'Email já em uso'));
       } else {
-        throw Failure(DataException(message: 'Erro ao cadastrar usuário'));
+        return Failure(DataException(message: 'Erro ao cadastrar usuário'));
       }
     } catch (e) {
       throw Failure(DataException(message: 'Erro ao cadastrar usuário'));
@@ -52,12 +52,12 @@ class UserRepositoryImpl implements UserRepository {
       return successOfUnit();
     } on FirebaseAuthException catch (e) {
       if (e.code == 'user-not-found') {
-        throw Failure(DataException(message: 'Usuario não encontrado'));
+        return Failure(DataException(message: 'Usuario não encontrado'));
       } else {
-        throw Failure(DataException(message: 'Erro ao fazer logout'));
+        return Failure(DataException(message: 'Erro ao fazer logout'));
       }
     } catch (e) {
-      throw Failure(DataException(message: 'Erro ao fazer logout'));
+      return Failure(DataException(message: 'Erro ao fazer logout'));
     }
   }
 }
