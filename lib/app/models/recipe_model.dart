@@ -33,7 +33,7 @@ class RecipeModel {
     return RecipeModel(
       id: id ?? this.id,
       name: name ?? this.name,
-      ingredients: items ?? this.ingredients,
+      ingredients: items ?? ingredients,
       preparationMethod: preparationMethod ?? this.preparationMethod,
       image: image ?? this.image,
       decoration: decoration ?? this.decoration,

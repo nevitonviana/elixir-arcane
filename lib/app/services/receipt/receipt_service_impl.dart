@@ -1,4 +1,5 @@
 import '../../core/exceptions/data_exceptions.dart';
+import '../../core/helpers/fuzzy_matching.dart';
 import '../../core/result.dart';
 import '../../models/recipe_model.dart';
 import '../../repositories/receipt/receipt_repository.dart';
@@ -20,7 +21,6 @@ class ReceiptServiceImpl implements ReceiptService {
       _listReceipts = result.value;
       return Success(_listReceipts);
     } else {
-
       return result as Failure<List<RecipeModel>>;
     }
   }
@@ -35,31 +35,29 @@ class ReceiptServiceImpl implements ReceiptService {
 
   @override
   Future<Result<List<RecipeModel>>> searchForIngredientsReceipts(
-      List<String> ingredients,
-      ) async {
+    List<String> ingredients,
+  ) async {
     try {
+      final search = ingredients.map(normalize).toList();
 
-      final search = ingredients.map((e) => e.toLowerCase().trim()).toList();
+      final filtered = _listReceipts.where((recipe) {
+        final recipeIngredients = recipe.ingredients.map(normalize).toList();
 
-      final filtered =_listReceipts
-          .where((recipe) {
-        final recipeIngredients = recipe.ingredients
-            .map((e) => e.toLowerCase().trim())
-            .toList();
-
-        final hasAll = search.every(recipeIngredients.contains);
+        // Verifica se TODOS os ingredientes buscados estão na receita
+        final hasAll = search.every((ingBuscado) {
+          return recipeIngredients.any(
+            (ingReceita) => FuzzyMatching().fuzzyMatch(ingBuscado, ingReceita),
+          );
+        });
 
         return hasAll;
-      })
-          .toList();
+      }).toList();
 
       return Success(filtered);
-
     } catch (e) {
       return Failure(DataExceptions(message: 'Erro ao filtrar receitas'));
     }
   }
-
 
   @override
   Future<Result<Unit>> addReceipt(RecipeModel recipe) =>
