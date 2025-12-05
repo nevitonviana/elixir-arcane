@@ -1,3 +1,4 @@
 sealed class Constants {
   static const DRINKSRECEIPTFIREBASE = 'drink_receipts';
+  static const LOGIN = '/login';
 }
