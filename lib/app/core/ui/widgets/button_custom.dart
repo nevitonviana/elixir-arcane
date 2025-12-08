@@ -1,0 +1,28 @@
+import 'package:flutter/material.dart';
+
+import '../themes/colors.dart';
+import '../themes/text_styles.dart';
+
+class ButtonCustom extends StatelessWidget {
+  final VoidCallback? onPressed;
+  final String label;
+
+  final double width;
+
+  const ButtonCustom({super.key, this.onPressed, required this.label, this.width = 50});
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(
+        backgroundColor: AppColors.secondaryAccentColor,
+        elevation: 3,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        side: const BorderSide(color: Colors.transparent),
+        padding: EdgeInsets.symmetric(horizontal: width, vertical: 10),
+      ),
+      child: Text(label, style: TextStyles.titleH3),
+    );
+  }
+}

@@ -9,6 +9,6 @@ class AppModule extends Module {
 
   @override
   void routes(r) {
-    r.module(Constants.LOGIN, module: LoginModule());
+    r.module('/', module: LoginModule());
   }
 }
