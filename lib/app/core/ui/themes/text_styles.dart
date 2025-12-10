@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-abstract final class TextStyles {
+abstract final class AppTextStyles {
   static const titleH1 = TextStyle(
     fontSize: 28,
     fontWeight: FontWeight.w800,
@@ -21,8 +21,8 @@ abstract final class TextStyles {
     fontWeight: FontWeight.w400,
     color: Colors.white,
   );
-  static const dody = TextStyle(
-    fontSize: 15,
+  static const body = TextStyle(
+    fontSize: 16,
     fontWeight: FontWeight.w600,
     color: Colors.white,
   );

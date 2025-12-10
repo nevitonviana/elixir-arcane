@@ -6,9 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-
 // Mocks
 class MockFirebaseAuth extends Mock implements FirebaseAuth {}
+
 class MockUserCredential extends Mock implements UserCredential {}
 
 void main() {
@@ -27,98 +27,137 @@ void main() {
     test('should return Success when login succeeds', () async {
       // Arrange
       final mockUserCredential = MockUserCredential();
-      when(() => mockFirebaseAuth.signInWithEmailAndPassword(
-        email: testEmail,
-        password: testPassword,
-      )).thenAnswer((_) async => mockUserCredential);
+      when(
+        () => mockFirebaseAuth.signInWithEmailAndPassword(
+          email: testEmail,
+          password: testPassword,
+        ),
+      ).thenAnswer((_) async => mockUserCredential);
 
       // Act
       final result = await repository.login(testEmail, testPassword);
 
       // Assert
       expect(result, isA<Success<Unit>>());
-      verify(() => mockFirebaseAuth.signInWithEmailAndPassword(
-        email: testEmail,
-        password: testPassword,
-      )).called(1);
+      verify(
+        () => mockFirebaseAuth.signInWithEmailAndPassword(
+          email: testEmail,
+          password: testPassword,
+        ),
+      ).called(1);
     });
 
-    test('should return Failure with "Usuario não encontrado" when user-not-found', () async {
-      // Arrange
-      when(() => mockFirebaseAuth.signInWithEmailAndPassword(
-        email: testEmail,
-        password: testPassword,
-      )).thenThrow(FirebaseAuthException(
-        code: 'user-not-found',
-        message: 'No user found for that email',
-      ));
+    test(
+      'should return Failure with "Usuario não encontrado" when user-not-found',
+      () async {
+        // Arrange
+        when(
+          () => mockFirebaseAuth.signInWithEmailAndPassword(
+            email: testEmail,
+            password: testPassword,
+          ),
+        ).thenThrow(
+          FirebaseAuthException(
+            code: 'user-not-found',
+            message: 'No user found for that email',
+          ),
+        );
 
-      // Act
-      final result = await repository.login(testEmail, testPassword);
+        // Act
+        final result = await repository.login(testEmail, testPassword);
 
-      // Assert
-      expect(result, isA<Failure<Unit>>());
-      final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataExceptions>());
-      expect((failure.error as DataExceptions).message, 'Usuario não encontrado');
-    });
+        // Assert
+        expect(result, isA<Failure<Unit>>());
+        final failure = result as Failure<Unit>;
+        expect(failure.error, isA<DataExceptions>());
+        expect(
+          (failure.error as DataExceptions).message,
+          'Usuario não encontrado',
+        );
+      },
+    );
 
-    test('should return Failure with "Senha incorreta" when wrong-password', () async {
-      // Arrange
-      when(() => mockFirebaseAuth.signInWithEmailAndPassword(
-        email: testEmail,
-        password: testPassword,
-      )).thenThrow(FirebaseAuthException(
-        code: 'wrong-password',
-        message: 'Wrong password provided',
-      ));
+    test(
+      'should return Failure with "Senha incorreta" when wrong-password',
+      () async {
+        // Arrange
+        when(
+          () => mockFirebaseAuth.signInWithEmailAndPassword(
+            email: testEmail,
+            password: testPassword,
+          ),
+        ).thenThrow(
+          FirebaseAuthException(
+            code: 'wrong-password',
+            message: 'Wrong password provided',
+          ),
+        );
 
-      // Act
-      final result = await repository.login(testEmail, testPassword);
+        // Act
+        final result = await repository.login(testEmail, testPassword);
 
-      // Assert
-      expect(result, isA<Failure<Unit>>());
-      final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataExceptions>());
-      expect((failure.error as DataExceptions).message, 'Senha incorreta');
-    });
+        // Assert
+        expect(result, isA<Failure<Unit>>());
+        final failure = result as Failure<Unit>;
+        expect(failure.error, isA<DataExceptions>());
+        expect((failure.error as DataExceptions).message, 'Senha incorreta');
+      },
+    );
 
-    test('should return Failure with "Erro ao fazer login" for other FirebaseAuthException', () async {
-      // Arrange
-      when(() => mockFirebaseAuth.signInWithEmailAndPassword(
-        email: testEmail,
-        password: testPassword,
-      )).thenThrow(FirebaseAuthException(
-        code: 'invalid-email',
-        message: 'Invalid email format',
-      ));
+    test(
+      'should return Failure with "Erro ao fazer login" for other FirebaseAuthException',
+      () async {
+        // Arrange
+        when(
+          () => mockFirebaseAuth.signInWithEmailAndPassword(
+            email: testEmail,
+            password: testPassword,
+          ),
+        ).thenThrow(
+          FirebaseAuthException(
+            code: 'invalid-email',
+            message: 'Invalid email format',
+          ),
+        );
 
-      // Act
-      final result = await repository.login(testEmail, testPassword);
+        // Act
+        final result = await repository.login(testEmail, testPassword);
 
-      // Assert
-      expect(result, isA<Failure<Unit>>());
-      final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataExceptions>());
-      expect((failure.error as DataExceptions).message, 'Erro ao fazer login');
-    });
+        // Assert
+        expect(result, isA<Failure<Unit>>());
+        final failure = result as Failure<Unit>;
+        expect(failure.error, isA<DataExceptions>());
+        expect(
+          (failure.error as DataExceptions).message,
+          'Erro ao fazer login',
+        );
+      },
+    );
 
-    test('should return Failure with "Erro ao fazer login" for generic exception', () async {
-      // Arrange
-      when(() => mockFirebaseAuth.signInWithEmailAndPassword(
-        email: testEmail,
-        password: testPassword,
-      )).thenThrow(Exception('Network error'));
+    test(
+      'should return Failure with "Erro ao fazer login" for generic exception',
+      () async {
+        // Arrange
+        when(
+          () => mockFirebaseAuth.signInWithEmailAndPassword(
+            email: testEmail,
+            password: testPassword,
+          ),
+        ).thenThrow(Exception('Network error'));
 
-      // Act
-      final result = await repository.login(testEmail, testPassword);
+        // Act
+        final result = await repository.login(testEmail, testPassword);
 
-      // Assert
-      expect(result, isA<Failure<Unit>>());
-      final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataExceptions>());
-      expect((failure.error as DataExceptions).message, 'Erro ao fazer login');
-    });
+        // Assert
+        expect(result, isA<Failure<Unit>>());
+        final failure = result as Failure<Unit>;
+        expect(failure.error, isA<DataExceptions>());
+        expect(
+          (failure.error as DataExceptions).message,
+          'Erro ao fazer login',
+        );
+      },
+    );
   });
 
   group('UserRepositoryImpl - Register', () {
@@ -128,81 +167,109 @@ void main() {
     test('should return Success when registration succeeds', () async {
       // Arrange
       final mockUserCredential = MockUserCredential();
-      when(() => mockFirebaseAuth.createUserWithEmailAndPassword(
-        email: testEmail,
-        password: testPassword,
-      )).thenAnswer((_) async => mockUserCredential);
+      when(
+        () => mockFirebaseAuth.createUserWithEmailAndPassword(
+          email: testEmail,
+          password: testPassword,
+        ),
+      ).thenAnswer((_) async => mockUserCredential);
 
       // Act
       final result = await repository.register(testEmail, testPassword);
 
       // Assert
       expect(result, isA<Success<Unit>>());
-      verify(() => mockFirebaseAuth.createUserWithEmailAndPassword(
-        email: testEmail,
-        password: testPassword,
-      )).called(1);
+      verify(
+        () => mockFirebaseAuth.createUserWithEmailAndPassword(
+          email: testEmail,
+          password: testPassword,
+        ),
+      ).called(1);
     });
 
-    test('should return Failure with "Senha fraca" when weak-password', () async {
-      // Arrange
-      when(() => mockFirebaseAuth.createUserWithEmailAndPassword(
-        email: testEmail,
-        password: testPassword,
-      )).thenThrow(FirebaseAuthException(
-        code: 'weak-password',
-        message: 'Password should be at least 6 characters',
-      ));
+    test(
+      'should return Failure with "Senha fraca" when weak-password',
+      () async {
+        // Arrange
+        when(
+          () => mockFirebaseAuth.createUserWithEmailAndPassword(
+            email: testEmail,
+            password: testPassword,
+          ),
+        ).thenThrow(
+          FirebaseAuthException(
+            code: 'weak-password',
+            message: 'Password should be at least 6 characters',
+          ),
+        );
 
-      // Act
-      final result = await repository.register(testEmail, testPassword);
+        // Act
+        final result = await repository.register(testEmail, testPassword);
 
-      // Assert
-      expect(result, isA<Failure<Unit>>());
-      final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataExceptions>());
-      expect((failure.error as DataExceptions).message, 'Senha fraca');
-    });
+        // Assert
+        expect(result, isA<Failure<Unit>>());
+        final failure = result as Failure<Unit>;
+        expect(failure.error, isA<DataExceptions>());
+        expect((failure.error as DataExceptions).message, 'Senha fraca');
+      },
+    );
 
-    test('should return Failure with "Email já em uso" when email-already-in-use', () async {
-      // Arrange
-      when(() => mockFirebaseAuth.createUserWithEmailAndPassword(
-        email: testEmail,
-        password: testPassword,
-      )).thenThrow(FirebaseAuthException(
-        code: 'email-already-in-use',
-        message: 'The email address is already in use',
-      ));
+    test(
+      'should return Failure with "Email já em uso" when email-already-in-use',
+      () async {
+        // Arrange
+        when(
+          () => mockFirebaseAuth.createUserWithEmailAndPassword(
+            email: testEmail,
+            password: testPassword,
+          ),
+        ).thenThrow(
+          FirebaseAuthException(
+            code: 'email-already-in-use',
+            message: 'The email address is already in use',
+          ),
+        );
 
-      // Act
-      final result = await repository.register(testEmail, testPassword);
+        // Act
+        final result = await repository.register(testEmail, testPassword);
 
-      // Assert
-      expect(result, isA<Failure<Unit>>());
-      final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataExceptions>());
-      expect((failure.error as DataExceptions).message, 'Email já em uso');
-    });
+        // Assert
+        expect(result, isA<Failure<Unit>>());
+        final failure = result as Failure<Unit>;
+        expect(failure.error, isA<DataExceptions>());
+        expect((failure.error as DataExceptions).message, 'Email já em uso');
+      },
+    );
 
-    test('should return Failure with "Erro ao cadastrar usuário" for other FirebaseAuthException', () async {
-      // Arrange
-      when(() => mockFirebaseAuth.createUserWithEmailAndPassword(
-        email: testEmail,
-        password: testPassword,
-      )).thenThrow(FirebaseAuthException(
-        code: 'invalid-email',
-        message: 'Invalid email format',
-      ));
+    test(
+      'should return Failure with "Erro ao cadastrar usuário" for other FirebaseAuthException',
+      () async {
+        // Arrange
+        when(
+          () => mockFirebaseAuth.createUserWithEmailAndPassword(
+            email: testEmail,
+            password: testPassword,
+          ),
+        ).thenThrow(
+          FirebaseAuthException(
+            code: 'invalid-email',
+            message: 'Invalid email format',
+          ),
+        );
 
-      // Act
-      final result = await repository.register(testEmail, testPassword);
+        // Act
+        final result = await repository.register(testEmail, testPassword);
 
-      // Assert
-      expect(result, isA<Failure<Unit>>());
-      final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataExceptions>());
-      expect((failure.error as DataExceptions).message, 'Erro ao cadastrar usuário');
-    });
+        // Assert
+        expect(result, isA<Failure<Unit>>());
+        final failure = result as Failure<Unit>;
+        expect(failure.error, isA<DataExceptions>());
+        expect(
+          (failure.error as DataExceptions).message,
+          'Erro ao cadastrar usuário',
+        );
+      },
+    );
   });
 
   group('UserRepositoryImpl - Logout', () {
@@ -218,18 +285,26 @@ void main() {
       verify(() => mockFirebaseAuth.signOut()).called(1);
     });
 
-    test('should return Failure with "Erro ao fazer logout" when logout fails', () async {
-      // Arrange
-      when(() => mockFirebaseAuth.signOut()).thenThrow(Exception('Sign out error'));
+    test(
+      'should return Failure with "Erro ao fazer logout" when logout fails',
+      () async {
+        // Arrange
+        when(
+          () => mockFirebaseAuth.signOut(),
+        ).thenThrow(Exception('Sign out error'));
 
-      // Act
-      final result = await repository.logout();
+        // Act
+        final result = await repository.logout();
 
-      // Assert
-      expect(result, isA<Failure<Unit>>());
-      final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataExceptions>());
-      expect((failure.error as DataExceptions).message, 'Erro ao fazer logout');
-    });
+        // Assert
+        expect(result, isA<Failure<Unit>>());
+        final failure = result as Failure<Unit>;
+        expect(failure.error, isA<DataExceptions>());
+        expect(
+          (failure.error as DataExceptions).message,
+          'Erro ao fazer logout',
+        );
+      },
+    );
   });
 }

@@ -4,12 +4,16 @@ import '../themes/colors.dart';
 import '../themes/text_styles.dart';
 
 class ButtonCustom extends StatelessWidget {
+  const ButtonCustom({
+    super.key,
+    this.onPressed,
+    required this.label,
+    this.width = 50,
+  });
   final VoidCallback? onPressed;
   final String label;
 
   final double width;
-
-  const ButtonCustom({super.key, this.onPressed, required this.label, this.width = 50});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +26,7 @@ class ButtonCustom extends StatelessWidget {
         side: const BorderSide(color: Colors.transparent),
         padding: EdgeInsets.symmetric(horizontal: width, vertical: 10),
       ),
-      child: Text(label, style: TextStyles.titleH3),
+      child: Text(label, style: AppTextStyles.titleH3),
     );
   }
 }

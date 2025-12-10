@@ -5,9 +5,8 @@ import '../../core/result.dart';
 import 'user_repository.dart';
 
 class UserRepositoryImpl implements UserRepository {
-  final FirebaseAuth _auth;
-
   UserRepositoryImpl({required FirebaseAuth auth}) : _auth = auth;
+  final FirebaseAuth _auth;
 
   @override
   Future<Result<Unit>> login(String email, String password) async {
@@ -30,7 +29,10 @@ class UserRepositoryImpl implements UserRepository {
   @override
   Future<Result<Unit>> register(String email, String password) async {
     try {
-      await _auth.createUserWithEmailAndPassword(email: email, password: password);
+      await _auth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
       return successOfUnit();
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {

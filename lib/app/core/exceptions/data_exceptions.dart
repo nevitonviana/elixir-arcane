@@ -1,7 +1,6 @@
 class DataExceptions implements Exception {
-  final String message;
-
   DataExceptions({required this.message});
+  final String message;
 
   @override
   String toString() => 'DataException: $message';

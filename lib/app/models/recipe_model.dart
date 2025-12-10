@@ -1,12 +1,4 @@
 class RecipeModel {
-  final String id;
-  final String name;
-  final List<String> ingredients;
-  final String? preparationMethod;
-  final String? image;
-  final String? decoration;
-
-
   const RecipeModel({
     required this.id,
     required this.name,
@@ -16,10 +8,33 @@ class RecipeModel {
     this.decoration,
   });
 
+  factory RecipeModel.fromMap(Map<String, dynamic> map) {
+    return RecipeModel(
+      id: map['id']?.toString() ?? '',
+      name: map['name']?.toString() ?? '',
+      ingredients: List<String>.from(map['ingredients'] ?? []),
+      preparationMethod: map['preparationMethod']?.toString(),
+      image: map['image']?.toString(),
+      decoration: map['decoration']?.toString(),
+    );
+  }
+  final String id;
+  final String name;
+  final List<String> ingredients;
+  final String? preparationMethod;
+  final String? image;
+  final String? decoration;
+
   @override
   String toString() {
     return 'RecipeModel{'
-        ' id: $id,' ' name: $name,' ' ingredients: $ingredients,' ' preparationMethod: $preparationMethod,' ' image: $image,' ' decoration: $decoration,' '}';
+        ' id: $id,'
+        ' name: $name,'
+        ' ingredients: $ingredients,'
+        ' preparationMethod: $preparationMethod,'
+        ' image: $image,'
+        ' decoration: $decoration,'
+        '}';
   }
 
   RecipeModel copyWith({
@@ -49,16 +64,5 @@ class RecipeModel {
       'image': image,
       'decoration': decoration,
     };
-  }
-
-  factory RecipeModel.fromMap(Map<String, dynamic> map) {
-    return RecipeModel(
-      id: map['id']?.toString() ?? '',
-      name: map['name']?.toString() ?? '',
-      ingredients: List<String>.from(map['ingredients'] ?? []),
-      preparationMethod: map['preparationMethod']?.toString(),
-      image: map['image']?.toString(),
-      decoration: map['decoration']?.toString(),
-    );
   }
 }

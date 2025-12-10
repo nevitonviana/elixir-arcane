@@ -6,10 +6,9 @@ import '../../repositories/receipt/receipt_repository.dart';
 import 'receipt_service.dart';
 
 class ReceiptServiceImpl implements ReceiptService {
-  final ReceiptRepository _receiptRepository;
-
   ReceiptServiceImpl({required ReceiptRepository receiptRepository})
     : _receiptRepository = receiptRepository;
+  final ReceiptRepository _receiptRepository;
 
   late List<RecipeModel> _listReceipts = [];
 
@@ -28,7 +27,9 @@ class ReceiptServiceImpl implements ReceiptService {
   @override
   Future<Result<List<RecipeModel>>> searchReceipts(String query) async {
     final result = _listReceipts
-        .where((recipe) => recipe.name.toLowerCase().contains(query.toLowerCase()))
+        .where(
+          (recipe) => recipe.name.toLowerCase().contains(query.toLowerCase()),
+        )
         .toList();
     return Success(result);
   }

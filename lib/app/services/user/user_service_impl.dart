@@ -3,10 +3,9 @@ import '../../repositories/user/user_repository.dart';
 import 'user_service.dart';
 
 class UserServiceImpl implements UserService {
-  final UserRepository _userRepository;
-
   UserServiceImpl({required UserRepository userRepository})
     : _userRepository = userRepository;
+  final UserRepository _userRepository;
 
   @override
   Future<Result<Unit>> login(String email, String password) =>

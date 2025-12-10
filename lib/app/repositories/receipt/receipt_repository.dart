@@ -8,5 +8,5 @@ abstract class ReceiptRepository {
 
   Future<Result<Unit>> updateReceipt(RecipeModel recipe);
 
-  Future<Result<Unit>> deleteReceipt( RecipeModel recipe);
+  Future<Result<Unit>> deleteReceipt(RecipeModel recipe);
 }

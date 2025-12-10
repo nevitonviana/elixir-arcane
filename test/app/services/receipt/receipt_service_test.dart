@@ -48,8 +48,9 @@ void main() {
         createRecipe(id: '2', name: 'Recipe 2'),
       ];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => Success(recipes));
 
       // Act
       final result = await receiptService.getReceipts();
@@ -69,16 +70,15 @@ void main() {
       // Arrange
       final recipes = [createRecipe()];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => Success(recipes));
 
       // Act
       final result1 = await receiptService.getReceipts();
 
-
       // Assert
       expect(result1, isA<Success<List<RecipeModel>>>());
-
 
       // Deve chamar o repositório apenas uma vez (usa cache)
       verify(() => mockReceiptRepository.getReceipts()).called(1);
@@ -87,11 +87,12 @@ void main() {
     test('should return Failure when repository returns Failure', () async {
       // Arrange
       final failure = Failure<List<RecipeModel>>(
-          DataExceptions(message: 'Error getting recipes')
+        DataExceptions(message: 'Error getting recipes'),
       );
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => failure);
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => failure);
 
       // Act
       final result = await receiptService.getReceipts();
@@ -101,7 +102,10 @@ void main() {
 
       final failureResult = result as Failure<List<RecipeModel>>;
       expect(failureResult.error, isA<DataExceptions>());
-      expect((failureResult.error as DataExceptions).message, 'Error getting recipes');
+      expect(
+        (failureResult.error as DataExceptions).message,
+        'Error getting recipes',
+      );
     });
   });
 
@@ -127,8 +131,9 @@ void main() {
         createRecipe(id: '3', name: 'Apple Smoothie'),
       ];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => Success(recipes));
 
       // Primeiro carrega o cache
       await receiptService.getReceipts();
@@ -151,8 +156,9 @@ void main() {
       // Arrange
       final recipes = [createRecipe(name: 'Lemonade')];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => Success(recipes));
 
       await receiptService.getReceipts();
 
@@ -170,8 +176,9 @@ void main() {
       // Arrange
       final recipes = [createRecipe(name: 'Lemonade')];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => Success(recipes));
 
       await receiptService.getReceipts();
 
@@ -193,8 +200,9 @@ void main() {
         createRecipe(id: '2', name: 'Orange Juice'),
       ];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => Success(recipes));
 
       await receiptService.getReceipts();
 
@@ -212,7 +220,9 @@ void main() {
   group('ReceiptServiceImpl - searchForIngredientsReceipts', () {
     test('should return empty list when cache is empty', () async {
       // Act
-      final result = await receiptService.searchForIngredientsReceipts(['Sugar']);
+      final result = await receiptService.searchForIngredientsReceipts([
+        'Sugar',
+      ]);
 
       // Assert
       expect(result, isA<Success<List<RecipeModel>>>());
@@ -221,57 +231,61 @@ void main() {
       expect(success.value, isEmpty);
     });
 
-    test('should return recipes containing all specified ingredients from cache', () async {
-      // Arrange
-      final recipes = [
-        createRecipe(
-          id: '1',
-          name: 'Lemon Water',
-          items: ['Lemon', 'Water', 'Sugar'],
-        ),
-        createRecipe(
-          id: '2',
-          name: 'Simple Syrup',
-          items: ['Sugar', 'Water'],
-        ),
-      ];
+    test(
+      'should return recipes containing all specified ingredients from cache',
+      () async {
+        // Arrange
+        final recipes = [
+          createRecipe(
+            id: '1',
+            name: 'Lemon Water',
+            items: ['Lemon', 'Water', 'Sugar'],
+          ),
+          createRecipe(
+            id: '2',
+            name: 'Simple Syrup',
+            items: ['Sugar', 'Water'],
+          ),
+        ];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+        when(
+          () => mockReceiptRepository.getReceipts(),
+        ).thenAnswer((_) async => Success(recipes));
 
-      await receiptService.getReceipts();
+        await receiptService.getReceipts();
 
-      // Act
-      final result = await receiptService.searchForIngredientsReceipts(
-          ['Lemon', 'Water']
-      );
+        // Act
+        final result = await receiptService.searchForIngredientsReceipts([
+          'Lemon',
+          'Water',
+        ]);
 
-      // Assert
-      expect(result, isA<Success<List<RecipeModel>>>());
+        // Assert
+        expect(result, isA<Success<List<RecipeModel>>>());
 
-      final success = result as Success<List<RecipeModel>>;
-      expect(success.value, hasLength(1));
-      expect(success.value[0].name, 'Lemon Water');
-    });
+        final success = result as Success<List<RecipeModel>>;
+        expect(success.value, hasLength(1));
+        expect(success.value[0].name, 'Lemon Water');
+      },
+    );
 
     test('should be case insensitive for ingredients', () async {
       // Arrange
       final recipes = [
-        createRecipe(
-          name: 'Lemon Water',
-          items: ['Lemon', 'Water'],
-        ),
+        createRecipe(name: 'Lemon Water', items: ['Lemon', 'Water']),
       ];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => Success(recipes));
 
       await receiptService.getReceipts();
 
       // Act
-      final result = await receiptService.searchForIngredientsReceipts(
-          ['lemon', 'WATER']
-      );
+      final result = await receiptService.searchForIngredientsReceipts([
+        'lemon',
+        'WATER',
+      ]);
 
       // Assert
       expect(result, isA<Success<List<RecipeModel>>>());
@@ -283,21 +297,20 @@ void main() {
     test('should trim whitespace from ingredients', () async {
       // Arrange
       final recipes = [
-        createRecipe(
-          name: 'Lemon Water',
-          items: ['Lemon', 'Water'],
-        ),
+        createRecipe(name: 'Lemon Water', items: ['Lemon', 'Water']),
       ];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => Success(recipes));
 
       await receiptService.getReceipts();
 
       // Act
-      final result = await receiptService.searchForIngredientsReceipts(
-          ['  Lemon  ', '  Water  ']
-      );
+      final result = await receiptService.searchForIngredientsReceipts([
+        '  Lemon  ',
+        '  Water  ',
+      ]);
 
       // Assert
       expect(result, isA<Success<List<RecipeModel>>>());
@@ -306,60 +319,66 @@ void main() {
       expect(success.value, hasLength(1));
     });
 
-    test('should return empty list when no recipe has all ingredients', () async {
-      // Arrange
-      final recipes = [
-        createRecipe(
-          name: 'Lemon Water',
-          items: ['Lemon', 'Water'],
-        ),
-      ];
+    test(
+      'should return empty list when no recipe has all ingredients',
+      () async {
+        // Arrange
+        final recipes = [
+          createRecipe(name: 'Lemon Water', items: ['Lemon', 'Water']),
+        ];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+        when(
+          () => mockReceiptRepository.getReceipts(),
+        ).thenAnswer((_) async => Success(recipes));
 
-      await receiptService.getReceipts();
+        await receiptService.getReceipts();
 
-      // Act
-      final result = await receiptService.searchForIngredientsReceipts(
-          ['Lemon', 'Milk'] // Nenhuma receita tem ambos
-      );
+        // Act
+        final result = await receiptService.searchForIngredientsReceipts(
+          ['Lemon', 'Milk'], // Nenhuma receita tem ambos
+        );
 
-      // Assert
-      expect(result, isA<Success<List<RecipeModel>>>());
+        // Assert
+        expect(result, isA<Success<List<RecipeModel>>>());
 
-      final success = result as Success<List<RecipeModel>>;
-      expect(success.value, isEmpty);
-    });
+        final success = result as Success<List<RecipeModel>>;
+        expect(success.value, isEmpty);
+      },
+    );
 
-    test('should handle empty ingredients list by returning all cached recipes', () async {
-      // Arrange
-      final recipes = [
-        createRecipe(name: 'Recipe 1'),
-        createRecipe(name: 'Recipe 2'),
-      ];
+    test(
+      'should handle empty ingredients list by returning all cached recipes',
+      () async {
+        // Arrange
+        final recipes = [
+          createRecipe(name: 'Recipe 1'),
+          createRecipe(name: 'Recipe 2'),
+        ];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+        when(
+          () => mockReceiptRepository.getReceipts(),
+        ).thenAnswer((_) async => Success(recipes));
 
-      await receiptService.getReceipts();
+        await receiptService.getReceipts();
 
-      // Act
-      final result = await receiptService.searchForIngredientsReceipts([]);
+        // Act
+        final result = await receiptService.searchForIngredientsReceipts([]);
 
-      // Assert
-      expect(result, isA<Success<List<RecipeModel>>>());
+        // Assert
+        expect(result, isA<Success<List<RecipeModel>>>());
 
-      final success = result as Success<List<RecipeModel>>;
-      expect(success.value, hasLength(2));
-    });
+        final success = result as Success<List<RecipeModel>>;
+        expect(success.value, hasLength(2));
+      },
+    );
 
     test('should return Failure on exception during filtering', () async {
       // Arrange
       // Para forçar exceção, precisamos modificar o comportamento
       // Vamos usar um mock especial que lança exceção
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success([createRecipe()]));
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => Success([createRecipe()]));
 
       await receiptService.getReceipts();
 
@@ -367,7 +386,9 @@ void main() {
       // O código atual só lança exceção se algo der errado durante o processamento
 
       // Act - teste normal
-      final result = await receiptService.searchForIngredientsReceipts(['Sugar']);
+      final result = await receiptService.searchForIngredientsReceipts([
+        'Sugar',
+      ]);
 
       // Assert
       expect(result, isA<Success<List<RecipeModel>>>());
@@ -380,8 +401,9 @@ void main() {
       final recipe = createRecipe();
       final expectedResult = Success<Unit>(Unit());
 
-      when(() => mockReceiptRepository.addReceipt(recipe))
-          .thenAnswer((_) async => expectedResult);
+      when(
+        () => mockReceiptRepository.addReceipt(recipe),
+      ).thenAnswer((_) async => expectedResult);
 
       // Act
       final result = await receiptService.addReceipt(recipe);
@@ -396,8 +418,9 @@ void main() {
       final recipe = createRecipe();
       final failure = Failure<Unit>(DataExceptions(message: 'Add failed'));
 
-      when(() => mockReceiptRepository.addReceipt(recipe))
-          .thenAnswer((_) async => failure);
+      when(
+        () => mockReceiptRepository.addReceipt(recipe),
+      ).thenAnswer((_) async => failure);
 
       // Act
       final result = await receiptService.addReceipt(recipe);
@@ -414,8 +437,9 @@ void main() {
       final recipe = createRecipe();
       final expectedResult = Success<Unit>(Unit());
 
-      when(() => mockReceiptRepository.updateReceipt(recipe))
-          .thenAnswer((_) async => expectedResult);
+      when(
+        () => mockReceiptRepository.updateReceipt(recipe),
+      ).thenAnswer((_) async => expectedResult);
 
       // Act
       final result = await receiptService.updateReceipt(recipe);
@@ -432,8 +456,9 @@ void main() {
       final recipe = createRecipe();
       final expectedResult = Success<Unit>(Unit());
 
-      when(() => mockReceiptRepository.deleteReceipt(recipe))
-          .thenAnswer((_) async => expectedResult);
+      when(
+        () => mockReceiptRepository.deleteReceipt(recipe),
+      ).thenAnswer((_) async => expectedResult);
 
       // Act
       final result = await receiptService.deleteReceipt(recipe);
@@ -449,8 +474,9 @@ void main() {
       // Arrange
       final recipes = [createRecipe(name: 'Lemonade')];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => Success(recipes));
 
       // Primeiro carrega
       await receiptService.getReceipts();
@@ -469,33 +495,38 @@ void main() {
       verify(() => mockReceiptRepository.getReceipts()).called(1);
     });
 
-    test('add/update/delete do NOT automatically clear cache in this implementation', () async {
-      // Arrange
-      final recipes = [createRecipe(name: 'Old Recipe')];
-      final newRecipe = createRecipe(name: 'New Recipe');
+    test(
+      'add/update/delete do NOT automatically clear cache in this implementation',
+      () async {
+        // Arrange
+        final recipes = [createRecipe(name: 'Old Recipe')];
+        final newRecipe = createRecipe(name: 'New Recipe');
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
-      when(() => mockReceiptRepository.addReceipt(any()))
-          .thenAnswer((_) async => Success<Unit>(Unit()));
+        when(
+          () => mockReceiptRepository.getReceipts(),
+        ).thenAnswer((_) async => Success(recipes));
+        when(
+          () => mockReceiptRepository.addReceipt(any()),
+        ).thenAnswer((_) async => Success<Unit>(Unit()));
 
-      // Carregar cache inicial
-      await receiptService.getReceipts();
+        // Carregar cache inicial
+        await receiptService.getReceipts();
 
-      // Act - adicionar nova receita
-      await receiptService.addReceipt(newRecipe);
+        // Act - adicionar nova receita
+        await receiptService.addReceipt(newRecipe);
 
-      // Buscar - ainda mostra cache antigo (não limpa automaticamente)
-      final searchResult = await receiptService.searchReceipts('recipe');
+        // Buscar - ainda mostra cache antigo (não limpa automaticamente)
+        final searchResult = await receiptService.searchReceipts('recipe');
 
-      // Assert
-      expect((searchResult as Success).value, hasLength(1));
-      // TODO
-      // expect(searchResult.value[0].name, 'Old Recipe'); // Ainda cache antigo
+        // Assert
+        expect((searchResult as Success).value, hasLength(1));
+        // TODO
+        // expect(searchResult.value[0].name, 'Old Recipe'); // Ainda cache antigo
 
-      // NOTA: Esta é a implementação atual. Se quiser que limpe cache,
-      // precisa adicionar _listReceipts = [] nos métodos add/update/delete
-    });
+        // NOTA: Esta é a implementação atual. Se quiser que limpe cache,
+        // precisa adicionar _listReceipts = [] nos métodos add/update/delete
+      },
+    );
   });
 
   group('ReceiptServiceImpl - Edge Cases', () {
@@ -506,8 +537,9 @@ void main() {
         createRecipe(id: '2', name: 'Normal Recipe'),
       ];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => Success(recipes));
 
       await receiptService.getReceipts();
 
@@ -531,13 +563,16 @@ void main() {
         ),
       ];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => Success(recipes));
 
       await receiptService.getReceipts();
 
       // Act
-      final result = await receiptService.searchForIngredientsReceipts(['Sugar']);
+      final result = await receiptService.searchForIngredientsReceipts([
+        'Sugar',
+      ]);
 
       // Assert
       expect(result, isA<Success<List<RecipeModel>>>());
@@ -556,14 +591,16 @@ void main() {
         ),
       ];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => Success(recipes));
 
       await receiptService.getReceipts();
 
       // Act
       final nameResult = await receiptService.searchReceipts('café');
-      final ingredientResult = await receiptService.searchForIngredientsReceipts(['café']);
+      final ingredientResult = await receiptService
+          .searchForIngredientsReceipts(['café']);
 
       // Assert
       expect((nameResult as Success).value, hasLength(1));
@@ -583,8 +620,9 @@ void main() {
         ),
       ];
 
-      when(() => mockReceiptRepository.getReceipts())
-          .thenAnswer((_) async => Success(recipes));
+      when(
+        () => mockReceiptRepository.getReceipts(),
+      ).thenAnswer((_) async => Success(recipes));
 
       await receiptService.getReceipts();
 

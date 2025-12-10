@@ -3,6 +3,15 @@ import 'package:flutter/material.dart';
 import '../../../core/ui/themes/colors.dart';
 
 class TextFormFieldCustom extends StatefulWidget {
+  const TextFormFieldCustom({
+    super.key,
+    required this.label,
+    this.obscureText = false,
+    this.validator,
+    this.keyboardType = TextInputType.text,
+    this.icon,
+    this.controller,
+  });
   final String label;
   final bool obscureText;
 
@@ -10,15 +19,6 @@ class TextFormFieldCustom extends StatefulWidget {
   final String? Function(String?)? validator;
   final TextInputType keyboardType;
   final IconData? icon;
-
-  const TextFormFieldCustom({
-    super.key,
-    required this.label,
-    this.obscureText = false,
-    this.validator,
-    this.keyboardType = TextInputType.text,
-    this.icon, this.controller,
-  });
 
   @override
   State<TextFormFieldCustom> createState() => _TextFormFieldCustomState();

@@ -26,6 +26,10 @@ linter:
     prefer_relative_imports: true
     constant_identifier_names: false
     prefer_const_constructors: true
+    require_trailing_commas: true
+    sort_child_properties_last: true
+    sort_constructors_first: true
+
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

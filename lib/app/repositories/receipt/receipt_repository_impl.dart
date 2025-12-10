@@ -8,19 +8,20 @@ import '../../models/recipe_model.dart';
 import 'receipt_repository.dart';
 
 class ReceiptRepositoryImpl implements ReceiptRepository {
-  final FirebaseFirestore _firestore;
-  final FirebaseStorage _storage;
-
   ReceiptRepositoryImpl({
     required FirebaseFirestore firestore,
     required FirebaseStorage storage,
   }) : _firestore = firestore,
        _storage = storage;
+  final FirebaseFirestore _firestore;
+  final FirebaseStorage _storage;
 
   @override
   Future<Result<List<RecipeModel>>> getReceipts() async {
     try {
-      final result = await _firestore.collection(Constants.DRINKSRECEIPTFIREBASE).get();
+      final result = await _firestore
+          .collection(Constants.DRINKSRECEIPTFIREBASE)
+          .get();
       final resultMap = result.docs
           .map<RecipeModel>((e) => RecipeModel.fromMap(e.data()))
           .toList();
@@ -45,7 +46,9 @@ class ReceiptRepositoryImpl implements ReceiptRepository {
       if (recipe.image != null && recipe.image!.isNotEmpty) {
         _storage.ref().child(recipe.image.toString());
       }
-      await _firestore.collection(Constants.DRINKSRECEIPTFIREBASE).add(recipe.toMap());
+      await _firestore
+          .collection(Constants.DRINKSRECEIPTFIREBASE)
+          .add(recipe.toMap());
       return successOfUnit();
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied' || e.code == 'unauthenticated') {

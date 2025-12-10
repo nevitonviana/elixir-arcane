@@ -109,7 +109,7 @@ void main() {
     group('copyWith()', () {
       test('should create copy with same values when no parameters', () {
         // Arrange
-        final original =  const RecipeModel(
+        final original = const RecipeModel(
           id: '1',
           name: 'Original',
           ingredients: ['A', 'B'],
@@ -237,7 +237,6 @@ void main() {
         expect(copy.preparationMethod, isNotNull);
         expect(copy.image, isNotNull);
         expect(copy.decoration, isNotNull);
-
       });
     });
 
@@ -260,7 +259,10 @@ void main() {
         expect(map, isA<Map<String, dynamic>>());
         expect(map['id'], 'test-id');
         expect(map['name'], 'Test Recipe');
-        expect(map['ingredients'], ['item1', 'item2']); // Note: 'items' key, not 'ingredients'
+        expect(map['ingredients'], [
+          'item1',
+          'item2',
+        ]); // Note: 'items' key, not 'ingredients'
         expect(map['preparationMethod'], 'Test method');
         expect(map['image'], 'test.jpg');
         expect(map['decoration'], 'Test decoration');
@@ -416,7 +418,7 @@ void main() {
 
         // Act & Assert
         expect(
-              () => RecipeModel.fromMap(map),
+          () => RecipeModel.fromMap(map),
           throwsA(isA<TypeError>()), // List<String>.from vai lançar erro
         );
       });

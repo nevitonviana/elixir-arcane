@@ -2,6 +2,7 @@
 class Assets {
   Assets._();
 
+  static const String imagesDrink = 'assets/images/drink.png';
   static const String imagesLogo = 'assets/images/logo.png';
 
 }

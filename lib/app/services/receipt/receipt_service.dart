@@ -6,7 +6,9 @@ abstract class ReceiptService {
 
   Future<Result<List<RecipeModel>>> searchReceipts(String query);
 
-  Future<Result<List<RecipeModel>>> searchForIngredientsReceipts(List<String> ingredients);
+  Future<Result<List<RecipeModel>>> searchForIngredientsReceipts(
+    List<String> ingredients,
+  );
 
   Future<Result<Unit>> addReceipt(RecipeModel recipe);
 

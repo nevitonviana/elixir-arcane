@@ -22,42 +22,57 @@ void main() {
     const testEmail = 'test@example.com';
     const testPassword = 'password123';
 
-    test('should delegate login call to repository and return Success', () async {
-      // Arrange
-      final expectedResult = Success<Unit>(Unit());
-      when(() => mockUserRepository.login(testEmail, testPassword))
-          .thenAnswer((_) async => expectedResult);
+    test(
+      'should delegate login call to repository and return Success',
+      () async {
+        // Arrange
+        final expectedResult = Success<Unit>(Unit());
+        when(
+          () => mockUserRepository.login(testEmail, testPassword),
+        ).thenAnswer((_) async => expectedResult);
 
-      // Act
-      final result = await userService.login(testEmail, testPassword);
+        // Act
+        final result = await userService.login(testEmail, testPassword);
 
-      // Assert
-      expect(result, equals(expectedResult));
-      verify(() => mockUserRepository.login(testEmail, testPassword)).called(1);
-      verifyNoMoreInteractions(mockUserRepository);
-    });
+        // Assert
+        expect(result, equals(expectedResult));
+        verify(
+          () => mockUserRepository.login(testEmail, testPassword),
+        ).called(1);
+        verifyNoMoreInteractions(mockUserRepository);
+      },
+    );
 
-    test('should delegate login call to repository and return Failure', () async {
-      // Arrange
-      final expectedResult = Failure<Unit>(DataExceptions(message: 'Login failed'));
-      when(() => mockUserRepository.login(testEmail, testPassword))
-          .thenAnswer((_) async => expectedResult);
+    test(
+      'should delegate login call to repository and return Failure',
+      () async {
+        // Arrange
+        final expectedResult = Failure<Unit>(
+          DataExceptions(message: 'Login failed'),
+        );
+        when(
+          () => mockUserRepository.login(testEmail, testPassword),
+        ).thenAnswer((_) async => expectedResult);
 
-      // Act
-      final result = await userService.login(testEmail, testPassword);
+        // Act
+        final result = await userService.login(testEmail, testPassword);
 
-      // Assert
-      expect(result, equals(expectedResult));
-      expect(result, isA<Failure<Unit>>());
-      verify(() => mockUserRepository.login(testEmail, testPassword)).called(1);
-    });
+        // Assert
+        expect(result, equals(expectedResult));
+        expect(result, isA<Failure<Unit>>());
+        verify(
+          () => mockUserRepository.login(testEmail, testPassword),
+        ).called(1);
+      },
+    );
 
     test('should pass correct parameters to repository', () async {
       // Arrange
       const email = 'user@test.com';
       const password = 'test123';
-      when(() => mockUserRepository.login(email, password))
-          .thenAnswer((_) async => Success<Unit>(Unit()));
+      when(
+        () => mockUserRepository.login(email, password),
+      ).thenAnswer((_) async => Success<Unit>(Unit()));
 
       // Act
       await userService.login(email, password);
@@ -71,67 +86,89 @@ void main() {
     const testEmail = 'newuser@example.com';
     const testPassword = 'password123';
 
-    test('should delegate register call to repository and return Success', () async {
-      // Arrange
-      final expectedResult =  Success<Unit>(Unit());
-      when(() => mockUserRepository.register(testEmail, testPassword))
-          .thenAnswer((_) async => expectedResult);
+    test(
+      'should delegate register call to repository and return Success',
+      () async {
+        // Arrange
+        final expectedResult = Success<Unit>(Unit());
+        when(
+          () => mockUserRepository.register(testEmail, testPassword),
+        ).thenAnswer((_) async => expectedResult);
 
-      // Act
-      final result = await userService.register(testEmail, testPassword);
+        // Act
+        final result = await userService.register(testEmail, testPassword);
 
-      // Assert
-      expect(result, equals(expectedResult));
-      verify(() => mockUserRepository.register(testEmail, testPassword)).called(1);
-    });
+        // Assert
+        expect(result, equals(expectedResult));
+        verify(
+          () => mockUserRepository.register(testEmail, testPassword),
+        ).called(1);
+      },
+    );
 
-    test('should delegate register call to repository and return Failure', () async {
-      // Arrange
-      final expectedResult = Failure<Unit>(
-          DataExceptions(message: 'Email already in use')
-      );
-      when(() => mockUserRepository.register(testEmail, testPassword))
-          .thenAnswer((_) async => expectedResult);
+    test(
+      'should delegate register call to repository and return Failure',
+      () async {
+        // Arrange
+        final expectedResult = Failure<Unit>(
+          DataExceptions(message: 'Email already in use'),
+        );
+        when(
+          () => mockUserRepository.register(testEmail, testPassword),
+        ).thenAnswer((_) async => expectedResult);
 
-      // Act
-      final result = await userService.register(testEmail, testPassword);
+        // Act
+        final result = await userService.register(testEmail, testPassword);
 
-      // Assert
-      expect(result, equals(expectedResult));
-      expect(result, isA<Failure<Unit>>());
-      verify(() => mockUserRepository.register(testEmail, testPassword)).called(1);
-    });
+        // Assert
+        expect(result, equals(expectedResult));
+        expect(result, isA<Failure<Unit>>());
+        verify(
+          () => mockUserRepository.register(testEmail, testPassword),
+        ).called(1);
+      },
+    );
   });
 
   group('UserServiceImpl - Logout', () {
-    test('should delegate logout call to repository and return Success', () async {
-      // Arrange
-      final expectedResult =  Success<Unit>(Unit());
-      when(() => mockUserRepository.logout())
-          .thenAnswer((_) async => expectedResult);
+    test(
+      'should delegate logout call to repository and return Success',
+      () async {
+        // Arrange
+        final expectedResult = Success<Unit>(Unit());
+        when(
+          () => mockUserRepository.logout(),
+        ).thenAnswer((_) async => expectedResult);
 
-      // Act
-      final result = await userService.logout();
+        // Act
+        final result = await userService.logout();
 
-      // Assert
-      expect(result, equals(expectedResult));
-      verify(() => mockUserRepository.logout()).called(1);
-    });
+        // Assert
+        expect(result, equals(expectedResult));
+        verify(() => mockUserRepository.logout()).called(1);
+      },
+    );
 
-    test('should delegate logout call to repository and return Failure', () async {
-      // Arrange
-      final expectedResult = Failure<Unit>(DataExceptions(message: 'Logout failed'));
-      when(() => mockUserRepository.logout())
-          .thenAnswer((_) async => expectedResult);
+    test(
+      'should delegate logout call to repository and return Failure',
+      () async {
+        // Arrange
+        final expectedResult = Failure<Unit>(
+          DataExceptions(message: 'Logout failed'),
+        );
+        when(
+          () => mockUserRepository.logout(),
+        ).thenAnswer((_) async => expectedResult);
 
-      // Act
-      final result = await userService.logout();
+        // Act
+        final result = await userService.logout();
 
-      // Assert
-      expect(result, equals(expectedResult));
-      expect(result, isA<Failure<Unit>>());
-      verify(() => mockUserRepository.logout()).called(1);
-    });
+        // Assert
+        expect(result, equals(expectedResult));
+        expect(result, isA<Failure<Unit>>());
+        verify(() => mockUserRepository.logout()).called(1);
+      },
+    );
   });
 
   group('UserServiceImpl - Edge Cases', () {
@@ -139,42 +176,49 @@ void main() {
       // Arrange
       const emptyEmail = '';
       const emptyPassword = '';
-      final expectedResult =  Success<Unit>(Unit());
-      when(() => mockUserRepository.login(emptyEmail, emptyPassword))
-          .thenAnswer((_) async => expectedResult);
+      final expectedResult = Success<Unit>(Unit());
+      when(
+        () => mockUserRepository.login(emptyEmail, emptyPassword),
+      ).thenAnswer((_) async => expectedResult);
 
       // Act
       final result = await userService.login(emptyEmail, emptyPassword);
 
       // Assert
       expect(result, equals(expectedResult));
-      verify(() => mockUserRepository.login(emptyEmail, emptyPassword)).called(1);
+      verify(
+        () => mockUserRepository.login(emptyEmail, emptyPassword),
+      ).called(1);
     });
 
     test('should handle special characters in email', () async {
       // Arrange
       const emailWithSpecialChars = 'test+special@example.com';
       const password = 'password123';
-      final expectedResult =  Success<Unit>(Unit());
-      when(() => mockUserRepository.login(emailWithSpecialChars, password))
-          .thenAnswer((_) async => expectedResult);
+      final expectedResult = Success<Unit>(Unit());
+      when(
+        () => mockUserRepository.login(emailWithSpecialChars, password),
+      ).thenAnswer((_) async => expectedResult);
 
       // Act
       final result = await userService.login(emailWithSpecialChars, password);
 
       // Assert
       expect(result, equals(expectedResult));
-      verify(() => mockUserRepository.login(emailWithSpecialChars, password)).called(1);
+      verify(
+        () => mockUserRepository.login(emailWithSpecialChars, password),
+      ).called(1);
     });
 
     test('should handle long passwords', () async {
       // Arrange
       const email = 'test@example.com';
-      final  longPassword = List.filled(100, 'a').join();
+      final longPassword = List.filled(100, 'a').join();
       // Password com 100 caracteres
-      final expectedResult =  Success<Unit>(Unit());
-      when(() => mockUserRepository.login(email, longPassword))
-          .thenAnswer((_) async => expectedResult);
+      final expectedResult = Success<Unit>(Unit());
+      when(
+        () => mockUserRepository.login(email, longPassword),
+      ).thenAnswer((_) async => expectedResult);
 
       // Act
       final result = await userService.login(email, longPassword);
@@ -194,16 +238,16 @@ void main() {
       var loginCalled = false;
       var logoutCalled = false;
 
-      when(() => mockUserRepository.login(email, password))
-          .thenAnswer((_) async {
+      when(() => mockUserRepository.login(email, password)).thenAnswer((
+        _,
+      ) async {
         loginCalled = true;
-        return  Success<Unit>(Unit());
+        return Success<Unit>(Unit());
       });
 
-      when(() => mockUserRepository.logout())
-          .thenAnswer((_) async {
+      when(() => mockUserRepository.logout()).thenAnswer((_) async {
         logoutCalled = true;
-        return  Success<Unit>(Unit());
+        return Success<Unit>(Unit());
       });
 
       // Act
@@ -224,15 +268,13 @@ void main() {
 
       var logoutCalled = false;
 
-      when(() => mockUserRepository.login(email, password))
-          .thenAnswer((_) async => Failure<Unit>(
-          DataExceptions(message: 'Login failed')
-      ));
+      when(() => mockUserRepository.login(email, password)).thenAnswer(
+        (_) async => Failure<Unit>(DataExceptions(message: 'Login failed')),
+      );
 
-      when(() => mockUserRepository.logout())
-          .thenAnswer((_) async {
+      when(() => mockUserRepository.logout()).thenAnswer((_) async {
         logoutCalled = true;
-        return  Success<Unit>(Unit());
+        return Success<Unit>(Unit());
       });
 
       // Act

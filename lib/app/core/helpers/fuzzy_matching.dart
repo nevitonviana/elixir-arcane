@@ -1,4 +1,4 @@
-class FuzzyMatching{
+class FuzzyMatching {
   bool fuzzyMatch(String a, String b) {
     a = normalize(a);
     b = normalize(b);
@@ -30,7 +30,6 @@ class FuzzyMatching{
 
     return false;
   }
-
 }
 
 String normalize(String valor) {

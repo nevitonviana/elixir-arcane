@@ -15,12 +15,17 @@ import 'package:elixir_arcane/app/core/helpers/constants.dart';
 
 // Mock para FirebaseStorage
 class MockFirebaseStorage extends Mock implements FirebaseStorage {}
+
 class MockStorageReference extends Mock implements Reference {}
 
 // Mocks para quando precisamos simular exceções
 class MockFirebaseFirestore extends Mock implements FirebaseFirestore {}
-class MockCollectionReference extends Mock implements CollectionReference<Map<String, dynamic>> {}
-class MockDocumentReference extends Mock implements DocumentReference<Map<String, dynamic>> {}
+
+class MockCollectionReference extends Mock
+    implements CollectionReference<Map<String, dynamic>> {}
+
+class MockDocumentReference extends Mock
+    implements DocumentReference<Map<String, dynamic>> {}
 
 void main() {
   late ReceiptRepositoryImpl repository;
@@ -60,39 +65,51 @@ void main() {
   }
 
   group('ReceiptRepositoryImpl - getReceipts', () {
-    test('should return Success<List<RecipeModel>> when get succeeds', () async {
-      // Arrange
-      final recipe1 = createTestRecipe(id: '1');
-      final recipe2 = createTestRecipe(id: '2', name: 'Test Recipe 2');
+    test(
+      'should return Success<List<RecipeModel>> when get succeeds',
+      () async {
+        // Arrange
+        final recipe1 = createTestRecipe(id: '1');
+        final recipe2 = createTestRecipe(id: '2', name: 'Test Recipe 2');
 
-      await fakeFirestore.collection(collectionPath).doc('1').set(recipe1.toMap());
-      await fakeFirestore.collection(collectionPath).doc('2').set(recipe2.toMap());
+        await fakeFirestore
+            .collection(collectionPath)
+            .doc('1')
+            .set(recipe1.toMap());
+        await fakeFirestore
+            .collection(collectionPath)
+            .doc('2')
+            .set(recipe2.toMap());
 
-      // Act
-      final result = await repository.getReceipts();
+        // Act
+        final result = await repository.getReceipts();
 
-      // Assert
-      expect(result, isA<Success<List<RecipeModel>>>());
+        // Assert
+        expect(result, isA<Success<List<RecipeModel>>>());
 
-      final success = result as Success<List<RecipeModel>>;
-      final recipes = [...success.value]..sort((a, b) => a.name.compareTo(b.name));
+        final success = result as Success<List<RecipeModel>>;
+        final recipes = [...success.value]
+          ..sort((a, b) => a.name.compareTo(b.name));
 
-      expect(recipes, hasLength(2));
-      expect(recipes[0].name, 'Test Recipe');
-      expect(recipes[1].name, 'Test Recipe 2');
-    });
+        expect(recipes, hasLength(2));
+        expect(recipes[0].name, 'Test Recipe');
+        expect(recipes[1].name, 'Test Recipe 2');
+      },
+    );
 
+    test(
+      'should return Success with empty list when collection is empty',
+      () async {
+        // Act
+        final result = await repository.getReceipts();
 
-    test('should return Success with empty list when collection is empty', () async {
-      // Act
-      final result = await repository.getReceipts();
+        // Assert
+        expect(result, isA<Success<List<RecipeModel>>>());
 
-      // Assert
-      expect(result, isA<Success<List<RecipeModel>>>());
-
-      final success = result as Success<List<RecipeModel>>;
-      expect(success.value, isEmpty);
-    });
+        final success = result as Success<List<RecipeModel>>;
+        expect(success.value, isEmpty);
+      },
+    );
 
     test('should handle nullable fields correctly', () async {
       // Arrange - receita com campos nullable vazios
@@ -105,7 +122,10 @@ void main() {
         decoration: null,
       );
 
-      await fakeFirestore.collection(collectionPath).doc('test-1').set(recipe.toMap());
+      await fakeFirestore
+          .collection(collectionPath)
+          .doc('test-1')
+          .set(recipe.toMap());
 
       // Act
       final result = await repository.getReceipts();
@@ -122,28 +142,31 @@ void main() {
   });
 
   group('ReceiptRepositoryImpl - addReceipt', () {
-    test('should return Success<Unit> when add succeeds without image', () async {
-      // Arrange
-      final recipe = createTestRecipe(image: null);
-      final mockStorageRef = MockStorageReference();
+    test(
+      'should return Success<Unit> when add succeeds without image',
+      () async {
+        // Arrange
+        final recipe = createTestRecipe(image: null);
+        final mockStorageRef = MockStorageReference();
 
-      when(() => mockStorage.ref()).thenReturn(mockStorageRef);
+        when(() => mockStorage.ref()).thenReturn(mockStorageRef);
 
-      // Act
-      final result = await repository.addReceipt(recipe);
+        // Act
+        final result = await repository.addReceipt(recipe);
 
-      // Assert
-      expect(result, isA<Success<Unit>>());
+        // Assert
+        expect(result, isA<Success<Unit>>());
 
-      // Verifica se foi adicionado ao firestore
-      final snapshot = await fakeFirestore.collection(collectionPath).get();
-      expect(snapshot.docs, hasLength(1));
+        // Verifica se foi adicionado ao firestore
+        final snapshot = await fakeFirestore.collection(collectionPath).get();
+        expect(snapshot.docs, hasLength(1));
 
-      final addedData = snapshot.docs.first.data();
-      expect(addedData['name'], 'Test Recipe');
-      expect(addedData['items'], ['Ingredient 1', 'Ingredient 2']);
-      expect(addedData['preparationMethod'], 'Mix everything');
-    });
+        final addedData = snapshot.docs.first.data();
+        expect(addedData['name'], 'Test Recipe');
+        expect(addedData['items'], ['Ingredient 1', 'Ingredient 2']);
+        expect(addedData['preparationMethod'], 'Mix everything');
+      },
+    );
 
     test('should return Success<Unit> when add succeeds with image', () async {
       // Arrange
@@ -152,7 +175,9 @@ void main() {
       final mockChildRef = MockStorageReference();
 
       when(() => mockStorage.ref()).thenReturn(mockStorageRef);
-      when(() => mockStorageRef.child('images/test.jpg')).thenReturn(mockChildRef);
+      when(
+        () => mockStorageRef.child('images/test.jpg'),
+      ).thenReturn(mockChildRef);
 
       // Act
       final result = await repository.addReceipt(recipe);
@@ -176,14 +201,16 @@ void main() {
       final exceptionFirestore = MockFirebaseFirestore();
       final mockCollection = MockCollectionReference();
 
-      when(() => exceptionFirestore.collection(collectionPath))
-          .thenReturn(mockCollection);
-      when(() => mockCollection.add(any()))
-          .thenThrow(FirebaseException(
-        plugin: 'firestore',
-        code: 'permission-denied',
-        message: 'Permission denied',
-      ));
+      when(
+        () => exceptionFirestore.collection(collectionPath),
+      ).thenReturn(mockCollection);
+      when(() => mockCollection.add(any())).thenThrow(
+        FirebaseException(
+          plugin: 'firestore',
+          code: 'permission-denied',
+          message: 'Permission denied',
+        ),
+      );
 
       final exceptionRepo = ReceiptRepositoryImpl(
         firestore: exceptionFirestore,
@@ -206,7 +233,8 @@ void main() {
     test('should return Success<Unit> when update succeeds', () async {
       // Arrange
       final existingRecipe = createTestRecipe(id: 'existing-id');
-      await fakeFirestore.collection(collectionPath)
+      await fakeFirestore
+          .collection(collectionPath)
           .doc('existing-id')
           .set(existingRecipe.toMap());
 
@@ -223,7 +251,8 @@ void main() {
       expect(result, isA<Success<Unit>>());
 
       // Verifique se foi atualizado
-      final snapshot = await fakeFirestore.collection(collectionPath)
+      final snapshot = await fakeFirestore
+          .collection(collectionPath)
           .doc('existing-id')
           .get();
       expect(snapshot.exists, isTrue);
@@ -237,7 +266,8 @@ void main() {
     test('should handle update with decoration field', () async {
       // Arrange
       final recipe = createTestRecipe(id: 'test-id', decoration: null);
-      await fakeFirestore.collection(collectionPath)
+      await fakeFirestore
+          .collection(collectionPath)
           .doc('test-id')
           .set(recipe.toMap());
 
@@ -253,7 +283,8 @@ void main() {
       // Assert
       expect(result, isA<Success<Unit>>());
 
-      final snapshot = await fakeFirestore.collection(collectionPath)
+      final snapshot = await fakeFirestore
+          .collection(collectionPath)
           .doc('test-id')
           .get();
       final data = snapshot.data();
@@ -262,62 +293,74 @@ void main() {
   });
 
   group('ReceiptRepositoryImpl - deleteReceipt', () {
-    test('should return Success<Unit> when delete succeeds with image', () async {
-      // Arrange
-      final recipe = createTestRecipe(
-        id: 'to-delete',
-        image: 'images/to-delete.jpg',
-      );
+    test(
+      'should return Success<Unit> when delete succeeds with image',
+      () async {
+        // Arrange
+        final recipe = createTestRecipe(
+          id: 'to-delete',
+          image: 'images/to-delete.jpg',
+        );
 
-      await fakeFirestore.collection(collectionPath)
-          .doc('to-delete')
-          .set(recipe.toMap());
+        await fakeFirestore
+            .collection(collectionPath)
+            .doc('to-delete')
+            .set(recipe.toMap());
 
-      final mockStorageRef = MockStorageReference();
-      final mockChildRef = MockStorageReference();
+        final mockStorageRef = MockStorageReference();
+        final mockChildRef = MockStorageReference();
 
-      when(() => mockStorage.ref()).thenReturn(mockStorageRef);
-      when(() => mockStorageRef.child('images/to-delete.jpg')).thenReturn(mockChildRef);
-      when(() => mockChildRef.delete()).thenAnswer((_) async {});
+        when(() => mockStorage.ref()).thenReturn(mockStorageRef);
+        when(
+          () => mockStorageRef.child('images/to-delete.jpg'),
+        ).thenReturn(mockChildRef);
+        when(() => mockChildRef.delete()).thenAnswer((_) async {});
 
-      // Act
-      final result = await repository.deleteReceipt(recipe);
+        // Act
+        final result = await repository.deleteReceipt(recipe);
 
-      // Assert
-      expect(result, isA<Success<Unit>>());
+        // Assert
+        expect(result, isA<Success<Unit>>());
 
-      // Verifique se foi deletado do firestore
-      final snapshot = await fakeFirestore.collection(collectionPath)
-          .doc('to-delete')
-          .get();
-      expect(snapshot.exists, isFalse);
+        // Verifique se foi deletado do firestore
+        final snapshot = await fakeFirestore
+            .collection(collectionPath)
+            .doc('to-delete')
+            .get();
+        expect(snapshot.exists, isFalse);
 
-      verify(() => mockChildRef.delete()).called(1);
-    });
+        verify(() => mockChildRef.delete()).called(1);
+      },
+    );
 
-    test('should return Success<Unit> when delete succeeds without image', () async {
-      // Arrange
-      final recipe = createTestRecipe(id: 'to-delete', image: null);
+    test(
+      'should return Success<Unit> when delete succeeds without image',
+      () async {
+        // Arrange
+        final recipe = createTestRecipe(id: 'to-delete', image: null);
 
-      await fakeFirestore.collection(collectionPath)
-          .doc('to-delete')
-          .set(recipe.toMap());
+        await fakeFirestore
+            .collection(collectionPath)
+            .doc('to-delete')
+            .set(recipe.toMap());
 
-      // Act
-      final result = await repository.deleteReceipt(recipe);
+        // Act
+        final result = await repository.deleteReceipt(recipe);
 
-      // Assert
-      expect(result, isA<Success<Unit>>());
+        // Assert
+        expect(result, isA<Success<Unit>>());
 
-      // Não deve chamar storage quando image é null
-      verifyNever(() => mockStorage.ref());
+        // Não deve chamar storage quando image é null
+        verifyNever(() => mockStorage.ref());
 
-      // Verifique se foi deletado
-      final snapshot = await fakeFirestore.collection(collectionPath)
-          .doc('to-delete')
-          .get();
-      expect(snapshot.exists, isFalse);
-    });
+        // Verifique se foi deletado
+        final snapshot = await fakeFirestore
+            .collection(collectionPath)
+            .doc('to-delete')
+            .get();
+        expect(snapshot.exists, isFalse);
+      },
+    );
   });
 
   group('Edge Cases', () {
@@ -332,7 +375,10 @@ void main() {
         decoration: null,
       );
 
-      await fakeFirestore.collection(collectionPath).doc('empty-items').set(recipe.toMap());
+      await fakeFirestore
+          .collection(collectionPath)
+          .doc('empty-items')
+          .set(recipe.toMap());
 
       // Act
       final result = await repository.getReceipts();
@@ -355,7 +401,10 @@ void main() {
         decoration: null,
       );
 
-      await fakeFirestore.collection(collectionPath).doc('special-chars').set(recipe.toMap());
+      await fakeFirestore
+          .collection(collectionPath)
+          .doc('special-chars')
+          .set(recipe.toMap());
 
       // Act
       final result = await repository.getReceipts();
