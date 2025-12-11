@@ -11,8 +11,8 @@ class AppModule extends Module {
 
   @override
   void routes(r) {
+    r.module('/', module: LoginModule());
     r.module(Constants.HOME, module: HomeModule());
-    r.module(Constants.LOGIN, module: LoginModule());
-    r.module('/', module: DetailDrinkModule());
+    r.module(Constants.DETAILDRINK, module: DetailDrinkModule());
   }
 }

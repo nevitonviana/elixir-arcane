@@ -44,11 +44,14 @@ class FormLogin extends StatelessWidget {
           const SizedBox(height: 35),
           ButtonCustom(
             onPressed: () {
-              if (formKey.currentState!.validate()) {
-                emailController.dispose();
-                passwordController.dispose();
-                Navigator.pushNamed(context, Constants.HOME);
-              }
+              Navigator.of(
+                context,
+              ).pushNamedAndRemoveUntil(Constants.HOME, (route) => false);
+              // if (formKey.currentState!.validate()) {
+              //   emailController.dispose();
+              //   passwordController.dispose();
+              //   Navigator.pushNamed(context, Constants.HOME);
+              // }
             },
             label: 'Entrar',
             width: 110,

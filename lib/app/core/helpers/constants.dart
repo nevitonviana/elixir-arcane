@@ -3,5 +3,5 @@ sealed class Constants {
   static const LOGIN = '/login';
   static const HOME = '/home';
 
-  static const DETAILDRINK = 'detail_drink';
+  static const DETAILDRINK = '/detail_drink';
 }

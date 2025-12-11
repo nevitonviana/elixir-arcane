@@ -3,10 +3,14 @@ import 'package:flutter/material.dart';
 import '../../core/ui/themes/colors.dart';
 import '../../core/ui/themes/text_styles.dart';
 import '../../core/ui/widgets/image_cache.dart';
+import '../../models/recipe_model.dart';
 import 'widget/ingredient.dart';
 
 class DetailDrinkPage extends StatefulWidget {
-  const DetailDrinkPage({super.key});
+  final RecipeModel _recipeModel;
+
+  const DetailDrinkPage({super.key, required RecipeModel recipeModel})
+    : _recipeModel = recipeModel;
 
   @override
   State<DetailDrinkPage> createState() => _DetailDrinkPageState();
@@ -17,6 +21,7 @@ class _DetailDrinkPageState extends State<DetailDrinkPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        iconTheme: const IconThemeData(color: AppColors.accent),
         centerTitle: true,
         title: Text(
           "DetailDrink",
@@ -75,7 +80,7 @@ class _DetailDrinkPageState extends State<DetailDrinkPage> {
               ),
 
               Padding(
-                padding: EdgeInsetsGeometry.symmetric(vertical: 15),
+                padding: const EdgeInsetsGeometry.symmetric(vertical: 15),
                 child: Text(
                   "Modo de Preparo",
                   style: AppTextStyles.titleH3.copyWith(
@@ -92,7 +97,7 @@ class _DetailDrinkPageState extends State<DetailDrinkPage> {
                 ''',
                 style: AppTextStyles.body.copyWith(color: AppColors.lightBeige),
               ),
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
             ],
           ),
         ),

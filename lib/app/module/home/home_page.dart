@@ -1,8 +1,10 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/helpers/constants.dart';
 import '../../core/ui/themes/colors.dart';
 import '../../core/ui/themes/text_styles.dart';
+import '../../models/recipe_model.dart';
 import 'widget/card_custom.dart';
 import 'widget/drawer_custom.dart';
 import 'widget/text_field_custom.dart';
@@ -15,9 +17,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-
-bool isSearch = true;
-
+  bool isSearch = true;
 
   @override
   Widget build(BuildContext context) {
@@ -25,10 +25,9 @@ bool isSearch = true;
       drawer: const DrawerCustom(),
       drawerDragStartBehavior: DragStartBehavior.start,
       appBar: AppBar(
-
-        iconTheme: const IconThemeData(color: AppColors.accent,),
+        iconTheme: const IconThemeData(color: AppColors.accent),
         actions: [
-           Padding(
+          Padding(
             padding: const EdgeInsets.only(right: 15),
             child: InkWell(
               onTap: () {
@@ -63,7 +62,7 @@ bool isSearch = true;
             physics: const ScrollPhysics(
               parent: AlwaysScrollableScrollPhysics(),
             ),
-            itemCount: 10,
+            itemCount: 1,
             padding: const EdgeInsets.symmetric(horizontal: 15),
             gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
               mainAxisSpacing: 25,
@@ -72,9 +71,18 @@ bool isSearch = true;
               mainAxisExtent: 200,
             ),
             itemBuilder: (context, index) {
-              return const CardCustom(
-                imageUrl:
-                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOlBuOZJh4p8uIjIt2VnxbD2l-XRMDOEabGw&s',
+              final drink = RecipeModel(
+                id: 'id',
+                name: 'name',
+                ingredients: ["", ""],
+              );
+              return CardCustom(
+                onTap: () {
+                  Navigator.of(
+                    context,
+                  ).pushNamed(Constants.DETAILDRINK, arguments: drink);
+                },
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOlBuOZJh4p8uIjIt2VnxbD2l-XRMDOEabGw&s",
                 title: 'title',
               );
             },
