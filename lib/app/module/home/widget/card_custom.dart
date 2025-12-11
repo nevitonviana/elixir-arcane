@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../core/ui/themes/colors.dart';
 import '../../../core/ui/themes/images.dart';
 import '../../../core/ui/themes/text_styles.dart';
+import '../../../core/ui/widgets/image_cache.dart';
 
 class CardCustom extends StatelessWidget {
   final String imageUrl;
@@ -23,60 +24,7 @@ class CardCustom extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Expanded(
-            child: CachedNetworkImage(
-              imageUrl: imageUrl,
-              placeholder: (context, url) => Container(
-                width: 190,
-                padding: EdgeInsets.all(30),
-                color: Colors.transparent,
-                child: Center(child: CircularProgressIndicator()),
-              ),
-              errorWidget: (context, url, error) => Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    margin: EdgeInsets.only(top: 12),
-                    alignment: Alignment.center,
-                    height: 125,
-                    width: 150,
-                    decoration: BoxDecoration(
-                      color: Colors.transparent,
-                      shape: BoxShape.rectangle,
-                      borderRadius: BorderRadius.circular(8),
-                      image: const DecorationImage(
-                        image: AssetImage(Images.DRINK),
-                      ),
-                    ),
-                  ),
-
-                  Center(
-                    child: Text(
-                      "Sem imagem",
-                      style: AppTextStyles.titleH2.copyWith(
-                        color: AppColors.mutedBrownColor,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              imageBuilder: (context, imageProvider) => Container(
-                height: 190,
-                width: 180,
-                decoration: BoxDecoration(
-                  color: Colors.transparent,
-                  shape: BoxShape.rectangle,
-                  borderRadius: BorderRadius.circular(8),
-                  image: DecorationImage(
-                    image: imageProvider,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-            ),
-          ),
-
+          Expanded(child: ImageCaches(imageUrl: imageUrl)),
           Padding(
             padding: const EdgeInsets.only(bottom: 5),
             child: Text(

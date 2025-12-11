@@ -1,4 +1,22 @@
 class RecipeModel {
+  final String id;
+  final String name;
+  final List<String> ingredients;
+  final String? preparationMethod;
+  final String? image;
+  final String? decoration;
+
+  @override
+  String toString() {
+    return 'RecipeModel{'
+        ' id: $id,'
+        ' name: $name,'
+        ' ingredients: $ingredients,'
+        ' preparationMethod: $preparationMethod,'
+        ' image: $image,'
+        ' decoration: $decoration,'
+        '}';
+  }
   const RecipeModel({
     required this.id,
     required this.name,
@@ -18,25 +36,6 @@ class RecipeModel {
       decoration: map['decoration']?.toString(),
     );
   }
-  final String id;
-  final String name;
-  final List<String> ingredients;
-  final String? preparationMethod;
-  final String? image;
-  final String? decoration;
-
-  @override
-  String toString() {
-    return 'RecipeModel{'
-        ' id: $id,'
-        ' name: $name,'
-        ' ingredients: $ingredients,'
-        ' preparationMethod: $preparationMethod,'
-        ' image: $image,'
-        ' decoration: $decoration,'
-        '}';
-  }
-
   RecipeModel copyWith({
     String? id,
     String? name,
