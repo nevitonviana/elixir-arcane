@@ -62,7 +62,7 @@ class _HomePageState extends State<HomePage> {
             physics: const ScrollPhysics(
               parent: AlwaysScrollableScrollPhysics(),
             ),
-            itemCount: 1,
+            itemCount: 3,
             padding: const EdgeInsets.symmetric(horizontal: 15),
             gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
               mainAxisSpacing: 25,

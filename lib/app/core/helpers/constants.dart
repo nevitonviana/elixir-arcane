@@ -4,4 +4,6 @@ sealed class Constants {
   static const HOME = '/home';
 
   static const DETAILDRINK = '/detail_drink';
+  static const SEARCHRESULTS = '/search_results';
+
 }

@@ -17,7 +17,7 @@ class ImageCaches extends StatelessWidget {
       child: CachedNetworkImage(
         imageUrl: imageUrl!,
         placeholder: (context, url) => Container(
-          width: 190,
+          width: double.infinity,
           padding: const EdgeInsets.all(30),
           color: Colors.transparent,
           child: const Center(child: CircularProgressIndicator()),
@@ -37,7 +37,7 @@ class ImageCaches extends StatelessWidget {
                 margin: const EdgeInsets.only(top: 12),
                 alignment: Alignment.center,
                 height: 125,
-                width: 150,
+                width: double.infinity,
                 decoration: BoxDecoration(
                   color: Colors.transparent,
                   shape: BoxShape.rectangle,
@@ -59,7 +59,7 @@ class ImageCaches extends StatelessWidget {
         ),
         imageBuilder: (context, imageProvider) => Container(
           height: 190,
-          width: 180,
+          width: double.infinity,
           decoration: BoxDecoration(
             color: Colors.transparent,
             shape: BoxShape.rectangle,
