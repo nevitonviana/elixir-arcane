@@ -16,7 +16,8 @@ class SearchResultsModule extends Module {
   void routes(r) {
     r.child(
       Modular.initialRoute,
-      child: (context) => const SearchResultsPage(),
+      child: (context) =>
+          SearchResultsPage(search: r.args.data,),
     );
   }
 }

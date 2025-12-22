@@ -1,6 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_modular/flutter_modular.dart';
 
+import '../../core/helpers/arguments.dart';
 import '../../core/helpers/constants.dart';
 import '../../core/ui/themes/colors.dart';
 import '../../core/ui/themes/text_styles.dart';
@@ -17,6 +19,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final _controller = TextEditingController();
   bool isSearch = true;
 
   @override
@@ -34,6 +37,12 @@ class _HomePageState extends State<HomePage> {
                 setState(() {
                   isSearch = !isSearch;
                 });
+                if (_controller.text.isNotEmpty && isSearch) {
+                  Modular.to.pushNamed(
+                    Constants.SEARCHRESULTS,
+                    arguments: Arguments(search: _controller.text),
+                  );
+                }
               },
               child: const Icon(
                 Icons.search_rounded,
@@ -46,7 +55,7 @@ class _HomePageState extends State<HomePage> {
         centerTitle: true,
         title: Visibility(
           visible: isSearch,
-          replacement: const TextFieldCustom(),
+          replacement: TextFieldCustom(controller: _controller),
           child: Text(
             "Elixir Arcane",
             style: AppTextStyles.titleH1.copyWith(color: AppColors.accent),
@@ -62,7 +71,7 @@ class _HomePageState extends State<HomePage> {
             physics: const ScrollPhysics(
               parent: AlwaysScrollableScrollPhysics(),
             ),
-            itemCount: 3,
+            itemCount: 1,
             padding: const EdgeInsets.symmetric(horizontal: 15),
             gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
               mainAxisSpacing: 25,
@@ -82,7 +91,8 @@ class _HomePageState extends State<HomePage> {
                     context,
                   ).pushNamed(Constants.DETAILDRINK, arguments: drink);
                 },
-                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOlBuOZJh4p8uIjIt2VnxbD2l-XRMDOEabGw&s",
+                imageUrl:
+                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOlBuOZJh4p8uIjIt2VnxbD2l-XRMDOEabGw&s",
                 title: 'title',
               );
             },
