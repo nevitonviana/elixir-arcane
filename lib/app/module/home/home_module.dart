@@ -1,5 +1,6 @@
 import 'package:flutter_modular/flutter_modular.dart';
 
+import '../../core/helpers/constants.dart';
 import 'home_controller.dart';
 import 'home_page.dart';
 import 'widget/search_for_ingredients.dart';
@@ -15,6 +16,10 @@ class HomeModule extends Module {
 
   @override
   void routes(r) {
-    r.child(Modular.initialRoute, child: (context) => const SearchForIngredients());
+    r.child(Modular.initialRoute, child: (context) => const HomePage());
+    r.child(
+      Constants.SEARCHRFORINGREDIENTS,
+      child: (context) => const SearchForIngredients(),
+    );
   }
 }

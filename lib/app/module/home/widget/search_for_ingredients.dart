@@ -43,7 +43,7 @@ class _SearchForIngredientsState extends State<SearchForIngredients> {
                   children: [
                     Expanded(
                       flex: 14,
-                      child: TextFieldCustom(controller: controller),
+                      child: TextFieldCustom(text: 'Buscar', controller: controller),
                     ),
                     Expanded(
                       flex: 2,

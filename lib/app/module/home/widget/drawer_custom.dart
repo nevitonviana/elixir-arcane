@@ -19,6 +19,11 @@ class DrawerCustom extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             ListTile(
+              onTap: () {
+                Navigator.of(
+                  context,
+                ).pushNamed(Constants.SEARCHRFORINGREDIENTS);
+              },
               leading: Image.asset(
                 Images.DRINK,
                 width: 40,

@@ -27,6 +27,15 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       drawer: const DrawerCustom(),
       drawerDragStartBehavior: DragStartBehavior.start,
+      floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
+      floatingActionButtonAnimator: FloatingActionButtonAnimator.scaling,
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: AppColors.secondaryAccentColor,
+        onPressed: () {
+          Navigator.of(context).pushNamed(Constants.ADDDRINKS);
+        },
+        child: const Icon(Icons.add, size: 35),
+      ),
       appBar: AppBar(
         iconTheme: const IconThemeData(color: AppColors.accent),
         actions: [
@@ -55,7 +64,7 @@ class _HomePageState extends State<HomePage> {
         centerTitle: true,
         title: Visibility(
           visible: isSearch,
-          replacement: TextFieldCustom(controller: _controller),
+          replacement: TextFieldCustom(text:'Buscar',controller: _controller),
           child: Text(
             "Elixir Arcane",
             style: AppTextStyles.titleH1.copyWith(color: AppColors.accent),

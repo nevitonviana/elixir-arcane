@@ -4,23 +4,58 @@ import '../../../core/ui/themes/colors.dart';
 import '../../../core/ui/themes/text_styles.dart';
 
 class TextFieldCustom extends StatelessWidget {
-  const TextFieldCustom({super.key, required this.controller});
+  final String text;
+
+  final String? Function(String?)? validator;
+
+  final VoidCallback? onPressed;
+  final int minLines;
+
+  const TextFieldCustom({
+    super.key,
+    required this.controller,
+    required this.text,
+    this.validator,
+    this.onPressed,
+    this.minLines = 1,
+  });
 
   final TextEditingController controller;
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
+    return TextFormField(
+      onTap: () {
+        print('cliquei');
+      },
+      validator: validator,
+      textAlignVertical: TextAlignVertical.center,
+
       textAlign: TextAlign.center,
       style: AppTextStyles.body,
       keyboardType: TextInputType.webSearch,
       controller: controller,
+      minLines: minLines,
+      maxLines: null,
       decoration: InputDecoration(
+        suffixIcon: onPressed != null
+            ? IconButton(
+                onPressed: onPressed,
+                icon: const Icon(
+                  Icons.close,
+                  color: AppColors.redColor,
+                  size: 25,
+                ),
+              )
+            : null,
+
+        floatingLabelBehavior: FloatingLabelBehavior.never,
+        floatingLabelAlignment: FloatingLabelAlignment.center,
         filled: true,
         fillColor: AppColors.primaryLightColor,
         isDense: true,
         hintStyle: AppTextStyles.titleH3,
-        hintText: "Buscar",
+        hintText: text,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
       ),
     );
