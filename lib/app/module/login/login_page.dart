@@ -29,7 +29,7 @@ class _LoginPageState extends State<LoginPage> {
             children: [
               Padding(
                 padding: const EdgeInsets.only(top: 50, bottom: 30),
-                child: Image.asset(Images.logo),
+                child: Hero(tag: 'logo', child: Image.asset(Images.logo)),
               ),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 15),

@@ -4,7 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import '../exceptions/data_exceptions.dart';
 import '../result.dart';
 
-class ImagesGet {
+class ImagePickerCustom {
   Future<Result<XFile>> getImage() async {
     try {
       final result = await ImagePicker().pickImage(source: ImageSource.gallery);

@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:validatorless/validatorless.dart';
 
-import '../../core/image_picker/images_get_impl.dart';
+import '../../core/image_picker/images_picker_custom.dart';
 import '../../core/ui/themes/colors.dart';
 import '../../core/ui/themes/text_styles.dart';
 import '../../core/ui/widgets/button_custom.dart';
@@ -48,7 +48,7 @@ class _AddDrinksState extends State<AddDrinkPage> {
                 padding: const EdgeInsetsGeometry.only(top: 45, bottom: 15),
                 child: InkWell(
                   onTap: () async {
-                    image = await ImagesGet().getImage();
+                    image = await ImagePickerCustom().getImage();
                     setState(() {});
                   },
                   child: Center(
