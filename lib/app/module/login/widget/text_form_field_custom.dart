@@ -12,6 +12,7 @@ class TextFormFieldCustom extends StatefulWidget {
     this.icon,
     this.controller,
   });
+
   final String label;
   final bool obscureText;
 
@@ -56,7 +57,11 @@ class _TextFormFieldCustomState extends State<TextFormFieldCustom> {
             });
           },
           child: Icon(
-            isObscure ? Icons.lock_open_outlined : widget.icon,
+            widget.obscureText
+                ? isObscure
+                      ? Icons.lock_open_outlined
+                      : widget.icon
+                : widget.icon,
             color: AppColors.accent,
             size: 27,
           ),

@@ -3,5 +3,5 @@ class DataExceptions implements Exception {
   final String message;
 
   @override
-  String toString() => 'DataException: $message';
+  String toString() => ' $message';
 }
