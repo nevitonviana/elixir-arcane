@@ -1,4 +1,23 @@
 class RecipeModel {
+
+  factory RecipeModel.fromMap(Map<String, dynamic> map) {
+    return RecipeModel(
+      id: map['id']?.toString() ?? '',
+      name: map['name']?.toString() ?? '',
+      ingredients: List<String>.from(map['ingredients'] ?? []),
+      preparationMethod: map['preparationMethod']?.toString(),
+      image: map['image']?.toString(),
+      decoration: map['decoration']?.toString(),
+    );
+  }
+  const RecipeModel({
+    required this.id,
+    required this.name,
+    required this.ingredients,
+    this.preparationMethod,
+    this.image,
+    this.decoration,
+  });
   final String id;
   final String name;
   final List<String> ingredients;
@@ -16,25 +35,6 @@ class RecipeModel {
         ' image: $image,'
         ' decoration: $decoration,'
         '}';
-  }
-  const RecipeModel({
-    required this.id,
-    required this.name,
-    required this.ingredients,
-    this.preparationMethod,
-    this.image,
-    this.decoration,
-  });
-
-  factory RecipeModel.fromMap(Map<String, dynamic> map) {
-    return RecipeModel(
-      id: map['id']?.toString() ?? '',
-      name: map['name']?.toString() ?? '',
-      ingredients: List<String>.from(map['ingredients'] ?? []),
-      preparationMethod: map['preparationMethod']?.toString(),
-      image: map['image']?.toString(),
-      decoration: map['decoration']?.toString(),
-    );
   }
   RecipeModel copyWith({
     String? id,

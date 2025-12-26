@@ -15,7 +15,7 @@ class CardIngredient extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(right: 10),
+      padding: const EdgeInsets.only(right: 10),
       child: InputChip(
         label: Text(label),
         selected: selected,

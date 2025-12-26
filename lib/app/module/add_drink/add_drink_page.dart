@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:validatorless/validatorless.dart';
 
 import '../../core/image_picker/images_get_impl.dart';
 import '../../core/ui/themes/colors.dart';
@@ -18,7 +19,13 @@ class AddDrinkPage extends StatefulWidget {
 }
 
 class _AddDrinksState extends State<AddDrinkPage> {
-  var image;
+  final _controllerName = TextEditingController();
+  final _controllerPreparationMethod = TextEditingController();
+  final _controllerLinkImage = TextEditingController();
+
+  final _formKey = GlobalKey<FormState>();
+
+  dynamic image;
 
   @override
   Widget build(BuildContext context) {
@@ -33,62 +40,77 @@ class _AddDrinksState extends State<AddDrinkPage> {
         iconTheme: const IconThemeData(color: AppColors.secondaryAccentColor),
       ),
       body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsetsGeometry.only(top: 45, bottom: 15),
-              child: InkWell(
-                onTap: () async {
-                  image = await ImagesGet().getImage();
-                  setState(() {});
-                },
-                child: Center(
-                  child: image != null
-                      ? Image.file(
-                          File(image.value!.path),
-                          height: 185,
-                          width: 300,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsetsGeometry.only(top: 45, bottom: 15),
+                child: InkWell(
+                  onTap: () async {
+                    image = await ImagesGet().getImage();
+                    setState(() {});
+                  },
+                  child: Center(
+                    child: image != null
+                        ? Image.file(
+                            File(image.value!.path),
+                            height: 185,
+                            width: 300,
 
-                          fit: BoxFit.cover,
-                        )
-                      : Column(
-                          children: [
-                            const Icon(
-                              Icons.local_bar,
-                              size: 82,
-                              color: Color(0xFFF2A840),
-                            ),
-                            Text(
-                              "Adiciona Image da Galeria",
-                              style: AppTextStyles.body.copyWith(
-                                color: AppColors.lightBeige,
+                            fit: BoxFit.cover,
+                          )
+                        : Column(
+                            children: [
+                              const Icon(
+                                Icons.local_bar,
+                                size: 82,
+                                color: Color(0xFFF2A840),
                               ),
-                            ),
-                          ],
-                        ),
+                              Text(
+                                "Adiciona Image da Galeria",
+                                style: AppTextStyles.body.copyWith(
+                                  color: AppColors.lightBeige,
+                                ),
+                              ),
+                            ],
+                          ),
+                  ),
                 ),
               ),
-            ),
-            TextFieldCustom(
-              text: 'Nome do Drink',
-              controller: TextEditingController(),
-            ),
+              TextFieldCustom(
+                text: 'Link de Imagem',
+                controller: _controllerLinkImage,
+              ),
 
-            const AddTextField(),
-            const SizedBox(height: 10),
-            TextFieldCustom(
-              text: 'Modo de Preparo',
-              controller: TextEditingController(),
-              minLines: 3,
-            ),
-            const SizedBox(height: 15),
-            const GoodPractices(),
-            const SizedBox(height: 15),
-            const ButtonCustom(
-              label: "salvar",
-              backgroundColor: AppColors.secondaryColor,
-            ),
-          ],
+              const SizedBox(height: 10),
+              TextFieldCustom(
+                text: 'Nome do Drink',
+                controller: _controllerName,
+                validator: Validatorless.required('Campo Obrigatório!'),
+              ),
+
+              const AddTextField(),
+              const SizedBox(height: 10),
+              TextFieldCustom(
+                text: 'Modo de Preparo',
+                controller: _controllerPreparationMethod,
+                minLines: 3,
+                validator: Validatorless.required('Campo Obrigatório!'),
+              ),
+              const SizedBox(height: 15),
+              const GoodPractices(),
+              const SizedBox(height: 15),
+              ButtonCustom(
+                label: "salvar",
+                backgroundColor: AppColors.secondaryColor,
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                  }
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

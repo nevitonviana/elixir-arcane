@@ -89,7 +89,7 @@ class _HomePageState extends State<HomePage> {
               mainAxisExtent: 200,
             ),
             itemBuilder: (context, index) {
-              final drink = RecipeModel(
+              final drink = const RecipeModel(
                 id: 'id',
                 name: 'name',
                 ingredients: ["", ""],

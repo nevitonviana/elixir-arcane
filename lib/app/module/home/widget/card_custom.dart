@@ -1,15 +1,10 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/ui/themes/colors.dart';
-import '../../../core/ui/themes/images.dart';
 import '../../../core/ui/themes/text_styles.dart';
 import '../../../core/ui/widgets/image_cache.dart';
 
 class CardCustom extends StatelessWidget {
-  final String imageUrl;
-  final String title;
-  final VoidCallback onTap;
 
   const CardCustom({
     super.key,
@@ -17,6 +12,9 @@ class CardCustom extends StatelessWidget {
     required this.title,
     required this.onTap,
   });
+  final String imageUrl;
+  final String title;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {

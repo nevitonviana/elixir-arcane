@@ -7,12 +7,12 @@ class GoodPractices extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return             Container(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Color(0xFF252A40),
+        color: const Color(0xFF252A40),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Column(
+      child: const Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(

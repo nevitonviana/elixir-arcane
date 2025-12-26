@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/ui/themes/colors.dart';
 import '../../../core/ui/themes/text_styles.dart';
-import 'card_Ingredient.dart';
 import 'menu_ingredients.dart';
 import 'text_field_custom.dart';
 
@@ -49,11 +48,9 @@ class _SearchForIngredientsState extends State<SearchForIngredients> {
                       flex: 2,
                       child: IconButton(
                         onPressed: () {
-                          print('${controller.text}');
                           ingredients.add(controller.text);
                           controller.clear();
                           setState(() {});
-                          print(ingredients);
                         },
                         icon: const Icon(
                           Icons.add,
@@ -106,7 +103,7 @@ class _SearchForIngredientsState extends State<SearchForIngredients> {
                 ),
               ),
               const SizedBox(height: 10),
-              MenuIngredients(),
+              const MenuIngredients(),
             ],
           ),
         ),

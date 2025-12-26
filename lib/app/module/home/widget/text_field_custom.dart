@@ -4,12 +4,6 @@ import '../../../core/ui/themes/colors.dart';
 import '../../../core/ui/themes/text_styles.dart';
 
 class TextFieldCustom extends StatelessWidget {
-  final String text;
-
-  final String? Function(String?)? validator;
-
-  final VoidCallback? onPressed;
-  final int minLines;
 
   const TextFieldCustom({
     super.key,
@@ -19,6 +13,12 @@ class TextFieldCustom extends StatelessWidget {
     this.onPressed,
     this.minLines = 1,
   });
+  final String text;
+
+  final String? Function(String?)? validator;
+
+  final VoidCallback? onPressed;
+  final int minLines;
 
   final TextEditingController controller;
 
@@ -26,7 +26,6 @@ class TextFieldCustom extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       onTap: () {
-        print('cliquei');
       },
       validator: validator,
       textAlignVertical: TextAlignVertical.center,

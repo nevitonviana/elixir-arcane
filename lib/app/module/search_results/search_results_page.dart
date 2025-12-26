@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_modular/flutter_modular.dart';
 
 import '../../core/helpers/arguments.dart';
 import '../../core/helpers/constants.dart';
@@ -22,7 +21,6 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
   @override
   void initState() {
     super.initState();
-    print(widget.search.search);
   }
 
   @override

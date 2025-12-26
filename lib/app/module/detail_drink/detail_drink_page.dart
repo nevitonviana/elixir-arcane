@@ -7,10 +7,8 @@ import '../../models/recipe_model.dart';
 import 'widget/ingredient.dart';
 
 class DetailDrinkPage extends StatefulWidget {
-  final RecipeModel _recipeModel;
 
-  const DetailDrinkPage({super.key, required RecipeModel recipeModel})
-    : _recipeModel = recipeModel;
+  const DetailDrinkPage({super.key, required RecipeModel recipeModel});
 
   @override
   State<DetailDrinkPage> createState() => _DetailDrinkPageState();

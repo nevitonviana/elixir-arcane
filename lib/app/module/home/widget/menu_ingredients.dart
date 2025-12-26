@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/ui/themes/colors.dart';
 import '../../../core/ui/themes/text_styles.dart';
-import 'card_Ingredient.dart';
+import 'card_ingredient.dart';
 import 'list_ingredients.dart';
 
 class MenuIngredients extends StatefulWidget {
@@ -18,7 +18,6 @@ class _MenuIngredientsState extends State<MenuIngredients> {
 
   @override
   Widget build(BuildContext context) {
-    print(ingredients);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.end,
@@ -122,7 +121,6 @@ class _MenuIngredientsState extends State<MenuIngredients> {
                     selecida = value;
                     if (!false) ingredients.add(ingredient);
                     if (!value) {
-                      print('$ingredients');
                       ingredients.removeAt(index);
                     }
                   });

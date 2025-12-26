@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:validatorless/validatorless.dart';
 
 import '../../../core/ui/themes/colors.dart';
 import '../../../core/ui/widgets/button_custom.dart';
@@ -12,8 +13,8 @@ class AddTextField extends StatefulWidget {
 }
 
 class _AddTextFieldState extends State<AddTextField> {
-  List<TextEditingController> _ingredientControllers = [];
-  List<FocusNode> _ingredientFocusNodes = [];
+  final List<TextEditingController> _ingredientControllers = [];
+  final List<FocusNode> _ingredientFocusNodes = [];
 
   void _addIngredientField() {
     setState(() {
@@ -26,7 +27,7 @@ class _AddTextFieldState extends State<AddTextField> {
 
     Future.delayed(const Duration(milliseconds: 100), () {
       if (_ingredientFocusNodes.isNotEmpty) {
-        FocusScope.of(context).requestFocus(_ingredientFocusNodes.last);
+        FocusScope.of(context,).requestFocus(_ingredientFocusNodes.last);
       }
     });
   }
@@ -69,12 +70,13 @@ class _AddTextFieldState extends State<AddTextField> {
         const SizedBox(height: 10),
         ...List.generate(_ingredientControllers.length, (index) {
           return TextFieldCustom(
-            controller: _ingredientControllers[index],
-            text: '50ml De Rum',
-            onPressed: () {
-              _removeIngredientField(index);
-            },
-          );
+              controller: _ingredientControllers[index],
+              validator: Validatorless.required('Campo Obrigatório!'),
+              text: '50ml De Rum',
+              onPressed: ()
+          {
+            _removeIngredientField(index);
+          },);
         }),
         const SizedBox(height: 10),
         SizedBox(

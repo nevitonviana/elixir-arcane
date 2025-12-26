@@ -16,7 +16,7 @@ class Ingredient extends StatelessWidget {
       children: [
         Row(
           children: [
-            Text("${ml} ml", style: AppTextStyles.titleH2),
+            Text("$ml ml", style: AppTextStyles.titleH2),
             const SizedBox(width: 18),
             Text(name, style: AppTextStyles.titleH2),
           ],
