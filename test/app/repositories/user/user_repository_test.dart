@@ -11,6 +11,9 @@ class MockFirebaseAuth extends Mock implements FirebaseAuth {}
 
 class MockUserCredential extends Mock implements UserCredential {}
 
+class MockUser extends Mock implements User {}
+
+
 void main() {
   late UserRepositoryImpl repository;
   late MockFirebaseAuth mockFirebaseAuth;
@@ -307,4 +310,128 @@ void main() {
       },
     );
   });
+
+  group('Comprehensive verifyLogin tests', () {
+    test('should handle all FirebaseAuthException codes appropriately', () async {
+      // Testar diferentes códigos de erro do Firebase
+      final testCases = [
+        {
+          'code': 'user-not-found',
+          'expectedMessage': 'Usuario não encontrado',
+        },
+        {
+          'code': 'invalid-user-token',
+          'expectedMessage': 'Erro ao fazer login',
+        },
+        {
+          'code': 'user-disabled',
+          'expectedMessage': 'Erro ao fazer login',
+        },
+        {
+          'code': 'user-token-expired',
+          'expectedMessage': 'Erro ao fazer login',
+        },
+        {
+          'code': 'too-many-requests',
+          'expectedMessage': 'Erro ao fazer login',
+        },
+        {
+          'code': 'operation-not-allowed',
+          'expectedMessage': 'Erro ao fazer login',
+        },
+        {
+          'code': 'email-already-in-use',
+          'expectedMessage': 'Erro ao fazer login',
+        },
+      ];
+
+      for (final testCase in testCases) {
+        // Reset mocks
+        final mockUser = MockUser();
+        reset(mockFirebaseAuth);
+
+        when(() => mockFirebaseAuth.currentUser).thenReturn(mockUser);
+        when(() => mockUser.uid).thenThrow(FirebaseAuthException(
+          code: testCase['code']!,
+          message: 'Test message',
+        ));
+
+        // Act
+        final result = await repository.verifyLogin();
+
+        // Assert
+        expect(result, isA<Failure<Unit>>());
+        final failure = result as Failure<Unit>;
+        expect(
+          (failure.error as DataExceptions).message,
+          testCase['expectedMessage'],
+        );
+      }
+    });
+
+    test('should handle null currentUser gracefully', () async {
+      // Arrange
+      when(() => mockFirebaseAuth.currentUser).thenReturn(null);
+
+      // Act
+      final result = await repository.verifyLogin();
+
+      // Assert
+      expect(result, isA<Failure<Unit>>());
+      final failure = result as Failure<Unit>;
+      expect((failure.error as DataExceptions).message, 'Erro ao fazer login');
+    });
+
+    test('should succeed when uid access succeeds', () async {
+      // Arrange
+      final mockUser = MockUser();
+      when(() => mockFirebaseAuth.currentUser).thenReturn(mockUser);
+      when(() => mockUser.uid).thenReturn('valid-uid-123');
+
+      // Act
+      final result = await repository.verifyLogin();
+
+      // Assert
+      expect(result, isA<Success<Unit>>());
+    });
+
+    test('should handle exception in uid getter', () async {
+      // Arrange
+      final mockUser = MockUser();
+      when(() => mockFirebaseAuth.currentUser).thenReturn(mockUser);
+      when(() => mockUser.uid).thenThrow(UnsupportedError('UID not available'));
+
+      // Act
+      final result = await repository.verifyLogin();
+
+      // Assert
+      expect(result, isA<Failure<Unit>>());
+      final failure = result as Failure<Unit>;
+      expect((failure.error as DataExceptions).message, 'Erro ao fazer login');
+    });
+  });
+
+  group('verifyLogin - State transitions', () {
+    test('should reflect current auth state at time of call', () async {
+      // Simula mudança de estado durante a execução
+      final mockUser = MockUser();
+      var callCount = 0;
+
+      when(() => mockFirebaseAuth.currentUser).thenAnswer((_) {
+        callCount++;
+        return callCount == 1 ? mockUser : null;
+      });
+
+      when(() => mockUser.uid).thenReturn('uid123');
+
+      // Primeira chamada: usuário logado
+      final result1 = await repository.verifyLogin();
+      expect(result1, isA<Success<Unit>>());
+
+      // Segunda chamada: usuário deslogado (currentUser = null)
+      final result2 = await repository.verifyLogin();
+      expect(result2, isA<Failure<Unit>>());
+    });
+  });
+
 }

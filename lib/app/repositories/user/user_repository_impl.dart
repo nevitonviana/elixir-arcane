@@ -62,4 +62,20 @@ class UserRepositoryImpl implements UserRepository {
       return Failure(DataExceptions(message: 'Erro ao fazer logout'));
     }
   }
+
+  @override
+  Future<Result<Unit>> verifyLogin() async {
+    try {
+      _auth.currentUser!.uid;
+      return successOfUnit();
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'user-not-found') {
+        return Failure(DataExceptions(message: 'Usuario não encontrado'));
+      } else {
+        return Failure(DataExceptions(message: 'Erro ao fazer login'));
+      }
+    } catch (e) {
+      return Failure(DataExceptions(message: 'Erro ao fazer login'));
+    }
+  }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_modular/flutter_modular.dart';
 
 import '../../../core/helpers/constants.dart';
 import '../../../core/ui/themes/colors.dart';
@@ -20,9 +21,9 @@ class DrawerCustom extends StatelessWidget {
           children: [
             ListTile(
               onTap: () {
-                Navigator.of(
-                  context,
-                ).pushNamed(Constants.SEARCHRFORINGREDIENTS);
+                Modular.to.pushNamed(
+                  '${Constants.HOME}${Constants.SEARCHRFORINGREDIENTS}',
+                );
               },
               leading: Image.asset(
                 Images.DRINK,

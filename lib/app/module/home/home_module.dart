@@ -17,9 +17,7 @@ class HomeModule extends Module {
   @override
   void routes(r) {
     r.child(Modular.initialRoute, child: (context) => const HomePage());
-    r.child(
-      Constants.SEARCHRFORINGREDIENTS,
-      child: (context) => const SearchForIngredients(),
+    r.child(Constants.SEARCHRFORINGREDIENTS, child: (context) => const SearchForIngredients(),
     );
   }
 }

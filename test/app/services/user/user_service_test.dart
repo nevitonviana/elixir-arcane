@@ -287,4 +287,37 @@ void main() {
       verifyNever(() => mockUserRepository.logout());
     });
   });
+
+  group('', () {
+    test('verifyLogin should call repository and return its result', () async {
+      // 1. Arrange (Preparar)
+      final expectedResult =  Success<Unit>(Unit());
+
+      when(() => mockUserRepository.verifyLogin())
+          .thenAnswer((_) async => expectedResult);
+
+      // 2. Act (Agir)
+      final result = await userService.verifyLogin();
+
+      // 3. Assert (Verificar)
+      expect(result, expectedResult);
+      verify(() => mockUserRepository.verifyLogin()).called(1);
+    });
+
+    test('verifyLogin should work when repository returns failure', () async {
+      // 1. Arrange
+      final expectedFailure = Failure<Unit>(Exception('User not found'));
+
+      when(() => mockUserRepository.verifyLogin())
+          .thenAnswer((_) async => expectedFailure);
+
+      // 2. Act
+      final result = await userService.verifyLogin();
+
+      // 3. Assert
+      expect(result, expectedFailure);
+      verify(() => mockUserRepository.verifyLogin()).called(1);
+    });
+  },);
+
 }

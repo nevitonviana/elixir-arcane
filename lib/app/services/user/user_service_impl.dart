@@ -17,4 +17,7 @@ class UserServiceImpl implements UserService {
 
   @override
   Future<Result<Unit>> logout() => _userRepository.logout();
+
+  @override
+  Future<Result<Unit>> verifyLogin() => _userRepository.verifyLogin();
 }
