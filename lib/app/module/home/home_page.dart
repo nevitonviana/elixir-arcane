@@ -1,12 +1,12 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
 import '../../core/helpers/arguments.dart';
 import '../../core/helpers/constants.dart';
 import '../../core/ui/themes/colors.dart';
 import '../../core/ui/themes/text_styles.dart';
-import '../../models/recipe_model.dart';
 import 'home_controller.dart';
 import 'widget/card_custom.dart';
 import 'widget/drawer_custom.dart';
@@ -24,6 +24,12 @@ class _HomePageState extends State<HomePage> {
   final _homeController = Modular.get<HomeController>();
 
   bool isSearch = true;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _homeController.getReceipts();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,38 +83,58 @@ class _HomePageState extends State<HomePage> {
       ),
       body: Container(
         color: Colors.transparent,
-        child: RefreshIndicator(
-          onRefresh: () async {},
-          child: GridView.builder(
-            physics: const ScrollPhysics(
-              parent: AlwaysScrollableScrollPhysics(),
-            ),
-            itemCount: 1,
-            padding: const EdgeInsets.symmetric(horizontal: 15),
-            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-              mainAxisSpacing: 25,
-              crossAxisSpacing: 25,
-              maxCrossAxisExtent: 250,
-              mainAxisExtent: 200,
-            ),
-            itemBuilder: (context, index) {
-              final drink = const RecipeModel(
-                id: 'id',
-                name: 'name',
-                ingredients: ["", ""],
-              );
-              return CardCustom(
-                onTap: () {
-                  Navigator.of(
-                    context,
-                  ).pushNamed(Constants.DETAILDRINK, arguments: drink);
-                },
-                imageUrl:
-                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOlBuOZJh4p8uIjIt2VnxbD2l-XRMDOEabGw&s",
-                title: 'title',
-              );
-            },
-          ),
+        child: Observer(
+          builder: (BuildContext context) {
+            return RefreshIndicator(
+              onRefresh: () async {
+                await _homeController.getReceipts();
+              },
+              child: _homeController.listReceipts.isNotEmpty
+                  ? GridView.builder(
+                      physics: const ScrollPhysics(
+                        parent: AlwaysScrollableScrollPhysics(),
+                      ),
+                      itemCount: _homeController.listReceipts.length,
+                      padding: const EdgeInsets.symmetric(horizontal: 15),
+                      gridDelegate:
+                          const SliverGridDelegateWithMaxCrossAxisExtent(
+                            mainAxisSpacing: 25,
+                            crossAxisSpacing: 25,
+                            maxCrossAxisExtent: 250,
+                            mainAxisExtent: 200,
+                          ),
+                      itemBuilder: (context, index) {
+                        final drink = _homeController.listReceipts[index];
+                        return CardCustom(
+                          onTap: () {
+                            Navigator.of(context).pushNamed(
+                              Constants.DETAILDRINK,
+                              arguments: drink,
+                            );
+                          },
+                          imageUrl: drink.image!,
+                          title: drink.name,
+                        );
+                      },
+                    )
+                  : Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        const Center(
+                          child: Text(
+                            'Não ha ningum Drink cadastrado',
+                            style: AppTextStyles.titleH2,
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () => _homeController.getReceipts(),
+                          icon: const Icon(Icons.refresh, size: 55,),
+                        ),
+                      ],
+                    ),
+            );
+          },
         ),
       ),
     );
