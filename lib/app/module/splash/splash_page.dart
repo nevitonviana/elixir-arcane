@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_modular/flutter_modular.dart';
+import 'package:mobx/mobx.dart';
 
 import '../../core/ui/themes/colors.dart';
 import '../../core/ui/themes/images.dart';
+import 'splash_controller.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -11,12 +14,14 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
+  final controller = Modular.get<SplashController>();
+
   @override
   void initState() {
-    super.initState();
-    Future.delayed(const Duration(seconds: 1)).then((value) {
-      Navigator.of(context).pushNamed('/login');
+    autorun((e) {
+      controller.init();
     });
+    super.initState();
   }
 
   @override

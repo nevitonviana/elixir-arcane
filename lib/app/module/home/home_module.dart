@@ -1,5 +1,6 @@
 import 'package:flutter_modular/flutter_modular.dart';
 
+import '../../../app_module.dart';
 import '../../core/helpers/constants.dart';
 import 'home_controller.dart';
 import 'home_page.dart';
@@ -12,7 +13,9 @@ class HomeModule extends Module {
   }
 
   @override
-  List<Module> get imports => [];
+  List<Module> get imports => [
+    AppModule()
+  ];
 
   @override
   void routes(r) {

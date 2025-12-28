@@ -7,6 +7,7 @@ import '../../core/helpers/constants.dart';
 import '../../core/ui/themes/colors.dart';
 import '../../core/ui/themes/text_styles.dart';
 import '../../models/recipe_model.dart';
+import 'home_controller.dart';
 import 'widget/card_custom.dart';
 import 'widget/drawer_custom.dart';
 import 'widget/text_field_custom.dart';
@@ -20,12 +21,14 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final _controller = TextEditingController();
+  final _homeController = Modular.get<HomeController>();
+
   bool isSearch = true;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: const DrawerCustom(),
+      drawer: DrawerCustom(controller: _homeController),
       drawerDragStartBehavior: DragStartBehavior.start,
       floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
       floatingActionButtonAnimator: FloatingActionButtonAnimator.scaling,
@@ -64,7 +67,7 @@ class _HomePageState extends State<HomePage> {
         centerTitle: true,
         title: Visibility(
           visible: isSearch,
-          replacement: TextFieldCustom(text:'Buscar',controller: _controller),
+          replacement: TextFieldCustom(text: 'Buscar', controller: _controller),
           child: Text(
             "Elixir Arcane",
             style: AppTextStyles.titleH1.copyWith(color: AppColors.accent),

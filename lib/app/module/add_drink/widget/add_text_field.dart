@@ -27,6 +27,7 @@ class _AddTextFieldState extends State<AddTextField> {
 
     Future.delayed(const Duration(milliseconds: 100), () {
       if (_ingredientFocusNodes.isNotEmpty) {
+        // ignore: use_build_context_synchronously
         FocusScope.of(context,).requestFocus(_ingredientFocusNodes.last);
       }
     });

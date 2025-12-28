@@ -66,8 +66,12 @@ class UserRepositoryImpl implements UserRepository {
   @override
   Future<Result<Unit>> verifyLogin() async {
     try {
-      _auth.currentUser!.uid;
-      return successOfUnit();
+      final result = _auth.currentUser?.uid;
+      if (result != null) {
+        return successOfUnit();
+      } else {
+        return Failure(DataExceptions(message: 'Usuario não logado'));
+      }
     } on FirebaseAuthException catch (e) {
       if (e.code == 'user-not-found') {
         return Failure(DataExceptions(message: 'Usuario não encontrado'));

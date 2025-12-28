@@ -5,9 +5,11 @@ import '../../../core/helpers/constants.dart';
 import '../../../core/ui/themes/colors.dart';
 import '../../../core/ui/themes/images.dart';
 import '../../../core/ui/themes/text_styles.dart';
+import '../home_controller.dart';
 
 class DrawerCustom extends StatelessWidget {
-  const DrawerCustom({super.key});
+  const DrawerCustom({super.key, required this.controller});
+  final HomeController controller;
 
   @override
   Widget build(BuildContext context) {
@@ -45,9 +47,7 @@ class DrawerCustom extends StatelessWidget {
             ),
             ListTile(
               onTap: () {
-                Navigator.of(
-                  context,
-                ).pushNamedAndRemoveUntil(Constants.LOGIN, (route) => false);
+               controller.logout();
               },
               title: Text(
                 "Sair",
