@@ -97,6 +97,7 @@ class _AddTextFieldState extends State<AddTextField> {
         const SizedBox(height: 10),
         ...List.generate(_ingredientControllers.length, (index) {
           return TextFieldCustom(
+            autofocus: true,
             controller: _ingredientControllers[index],
             validator: Validatorless.required('Campo Obrigatório!'),
             text: '50ml De Rum',

@@ -20,7 +20,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final _controller = TextEditingController();
+  final _searchTextEdi = TextEditingController();
   final _homeController = Modular.get<HomeController>();
 
   bool isSearch = true;
@@ -29,6 +29,13 @@ class _HomePageState extends State<HomePage> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _homeController.getReceipts();
+  }
+
+  @override
+  void dispose() {
+    _searchTextEdi.clear();
+    _searchTextEdi.dispose();
+    super.dispose();
   }
 
   @override
@@ -55,10 +62,11 @@ class _HomePageState extends State<HomePage> {
                 setState(() {
                   isSearch = !isSearch;
                 });
-                if (_controller.text.isNotEmpty && isSearch) {
+                if (_searchTextEdi.text.isNotEmpty && isSearch) {
+                  _searchTextEdi.clear();
                   Modular.to.pushNamed(
                     Constants.SEARCHRESULTS,
-                    arguments: Arguments(search: _controller.text),
+                    arguments: Arguments(search: _searchTextEdi.text),
                   );
                 }
               },
@@ -73,7 +81,11 @@ class _HomePageState extends State<HomePage> {
         centerTitle: true,
         title: Visibility(
           visible: isSearch,
-          replacement: TextFieldCustom(text: 'Buscar', controller: _controller),
+          replacement: TextFieldCustom(
+            autofocus: true,
+            text: 'Buscar',
+            controller: _searchTextEdi,
+          ),
           child: Text(
             "Elixir Arcane",
             style: AppTextStyles.titleH1.copyWith(color: AppColors.accent),
@@ -129,7 +141,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                         IconButton(
                           onPressed: () => _homeController.getReceipts(),
-                          icon: const Icon(Icons.refresh, size: 55,),
+                          icon: const Icon(Icons.refresh, size: 55),
                         ),
                       ],
                     ),

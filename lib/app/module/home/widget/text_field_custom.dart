@@ -11,7 +11,7 @@ class TextFieldCustom extends StatelessWidget {
     this.validator,
     this.onPressed,
     this.minLines = 1,
-    this.onChanged,
+    this.onChanged,  this.autofocus = false,
   });
 
   final String text;
@@ -23,12 +23,13 @@ class TextFieldCustom extends StatelessWidget {
   final VoidCallback? onPressed;
   final int minLines;
 
+  final bool autofocus;
   final TextEditingController controller;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      onTap: () {},
+      autofocus: autofocus,
       validator: validator,
       textAlignVertical: TextAlignVertical.center,
       onChanged: onChanged,
