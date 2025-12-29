@@ -94,9 +94,9 @@ class ReceiptRepositoryImpl implements ReceiptRepository {
   @override
   Future<Result<Unit>> deleteReceipt(RecipeModel recipe) async {
     try {
-      if (recipe.image != null && recipe.image!.isNotEmpty) {
-        await _storage.ref().child(recipe.image.toString()).delete();
-      }
+      // if (recipe.image != null && recipe.image!.isNotEmpty) {
+      //   await _storage.ref().child(recipe.image.toString()).delete();
+      // }
       await _firestore
           .collection(Constants.DRINKSRECEIPTFIREBASE)
           .doc(recipe.id)
