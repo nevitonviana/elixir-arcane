@@ -6,7 +6,9 @@ import '../../../core/ui/widgets/button_custom.dart';
 import '../../home/widget/text_field_custom.dart';
 
 class AddTextField extends StatefulWidget {
-  const AddTextField({super.key});
+  const AddTextField({super.key, required this.onIngredientsChanged});
+
+  final Function(List<String>) onIngredientsChanged;
 
   @override
   State<AddTextField> createState() => _AddTextFieldState();
@@ -15,6 +17,13 @@ class AddTextField extends StatefulWidget {
 class _AddTextFieldState extends State<AddTextField> {
   final List<TextEditingController> _ingredientControllers = [];
   final List<FocusNode> _ingredientFocusNodes = [];
+
+  void _notifyIngredientsChanged() {
+    final ingredients = _ingredientControllers
+        .map((controller) => controller.text)
+        .toList();
+    widget.onIngredientsChanged(ingredients);
+  }
 
   void _addIngredientField() {
     setState(() {
@@ -25,10 +34,12 @@ class _AddTextFieldState extends State<AddTextField> {
       _ingredientFocusNodes.add(focusNode);
     });
 
+    _notifyIngredientsChanged();
+
     Future.delayed(const Duration(milliseconds: 100), () {
       if (_ingredientFocusNodes.isNotEmpty) {
         // ignore: use_build_context_synchronously
-        FocusScope.of(context,).requestFocus(_ingredientFocusNodes.last);
+        FocusScope.of(context).requestFocus(_ingredientFocusNodes.last);
       }
     });
   }
@@ -42,13 +53,28 @@ class _AddTextFieldState extends State<AddTextField> {
         _ingredientControllers.removeAt(index);
         _ingredientFocusNodes.removeAt(index);
       });
+
+      _notifyIngredientsChanged();
     }
   }
 
   @override
   void initState() {
     super.initState();
-    _addIngredientField();
+    // Adiciona o primeiro campo
+    setState(() {
+      final controller = TextEditingController();
+      final focusNode = FocusNode();
+
+      controller.addListener(_notifyIngredientsChanged);
+      _ingredientControllers.add(controller);
+      _ingredientFocusNodes.add(focusNode);
+    });
+
+    // Notifica após o frame ser renderizado
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _notifyIngredientsChanged();
+    });
   }
 
   @override
@@ -71,13 +97,14 @@ class _AddTextFieldState extends State<AddTextField> {
         const SizedBox(height: 10),
         ...List.generate(_ingredientControllers.length, (index) {
           return TextFieldCustom(
-              controller: _ingredientControllers[index],
-              validator: Validatorless.required('Campo Obrigatório!'),
-              text: '50ml De Rum',
-              onPressed: ()
-          {
-            _removeIngredientField(index);
-          },);
+            controller: _ingredientControllers[index],
+            validator: Validatorless.required('Campo Obrigatório!'),
+            text: '50ml De Rum',
+            onChanged: (_) => _notifyIngredientsChanged(),
+            onPressed: () {
+              _removeIngredientField(index);
+            },
+          );
         }),
         const SizedBox(height: 10),
         SizedBox(

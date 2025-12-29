@@ -4,7 +4,6 @@ import '../../../core/ui/themes/colors.dart';
 import '../../../core/ui/themes/text_styles.dart';
 
 class TextFieldCustom extends StatelessWidget {
-
   const TextFieldCustom({
     super.key,
     required this.controller,
@@ -12,10 +11,14 @@ class TextFieldCustom extends StatelessWidget {
     this.validator,
     this.onPressed,
     this.minLines = 1,
+    this.onChanged,
   });
+
   final String text;
 
   final String? Function(String?)? validator;
+
+  final Function(String)? onChanged;
 
   final VoidCallback? onPressed;
   final int minLines;
@@ -25,11 +28,10 @@ class TextFieldCustom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      onTap: () {
-      },
+      onTap: () {},
       validator: validator,
       textAlignVertical: TextAlignVertical.center,
-
+      onChanged: onChanged,
       textAlign: TextAlign.center,
       style: AppTextStyles.body,
       keyboardType: TextInputType.webSearch,

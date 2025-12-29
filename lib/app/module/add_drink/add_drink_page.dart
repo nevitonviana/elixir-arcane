@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_modular/flutter_modular.dart';
 import 'package:validatorless/validatorless.dart';
 
 import '../../core/image_picker/images_picker_custom.dart';
@@ -8,6 +9,7 @@ import '../../core/ui/themes/colors.dart';
 import '../../core/ui/themes/text_styles.dart';
 import '../../core/ui/widgets/button_custom.dart';
 import '../home/widget/text_field_custom.dart';
+import 'add_drink_controller.dart';
 import 'widget/add_text_field.dart';
 import 'widget/good_practices.dart';
 
@@ -19,11 +21,14 @@ class AddDrinkPage extends StatefulWidget {
 }
 
 class _AddDrinksState extends State<AddDrinkPage> {
-  final _controllerName = TextEditingController();
-  final _controllerPreparationMethod = TextEditingController();
-  final _controllerLinkImage = TextEditingController();
-
+  final _nameTextEdi = TextEditingController();
+  final _preparationMethodTextEdi = TextEditingController();
+  final _linkImageTextEdi = TextEditingController();
+  final _decorationTextEdi = TextEditingController();
+  final _addDrinkController = Modular.get<AddDrinkController>();
   final _formKey = GlobalKey<FormState>();
+
+  List<String> ingredients = [];
 
   dynamic image;
 
@@ -57,7 +62,6 @@ class _AddDrinksState extends State<AddDrinkPage> {
                             File(image.value!.path),
                             height: 185,
                             width: 300,
-
                             fit: BoxFit.cover,
                           )
                         : Column(
@@ -80,23 +84,30 @@ class _AddDrinksState extends State<AddDrinkPage> {
               ),
               TextFieldCustom(
                 text: 'Link de Imagem',
-                controller: _controllerLinkImage,
+                controller: _linkImageTextEdi,
               ),
 
               const SizedBox(height: 10),
               TextFieldCustom(
                 text: 'Nome do Drink',
-                controller: _controllerName,
+                controller: _nameTextEdi,
                 validator: Validatorless.required('Campo Obrigatório!'),
               ),
 
-              const AddTextField(),
+              AddTextField(
+                onIngredientsChanged: (newIngredients) {
+                  ingredients = newIngredients;
+                },
+              ),
               const SizedBox(height: 10),
               TextFieldCustom(
+                text: 'Opcional - Descrição',
+                controller: _decorationTextEdi,
+              ),
+              TextFieldCustom(
                 text: 'Modo de Preparo',
-                controller: _controllerPreparationMethod,
+                controller: _preparationMethodTextEdi,
                 minLines: 3,
-                validator: Validatorless.required('Campo Obrigatório!'),
               ),
               const SizedBox(height: 15),
               const GoodPractices(),
@@ -106,6 +117,13 @@ class _AddDrinksState extends State<AddDrinkPage> {
                 backgroundColor: AppColors.secondaryColor,
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
+                    _addDrinkController.addDrink(
+                      ingredients: ingredients,
+                      name: _nameTextEdi.text,
+                      image: _linkImageTextEdi.text,
+                      decoration: _decorationTextEdi.text,
+                      preparationMethod: _preparationMethodTextEdi.text,
+                    );
                   }
                 },
               ),
