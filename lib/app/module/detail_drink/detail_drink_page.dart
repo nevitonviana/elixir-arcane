@@ -105,6 +105,20 @@ class _DetailDrinkPageState extends State<DetailDrinkPage> {
                 widget._recipeModel.preparationMethod!,
                 style: AppTextStyles.body.copyWith(color: AppColors.lightBeige),
               ),
+              Padding(
+                padding: const EdgeInsetsGeometry.symmetric(vertical: 15),
+                child: Text(
+                  "Descrição do Drink",
+                  style: AppTextStyles.titleH3.copyWith(
+                    color: AppColors.lightBeige,
+                    fontSize: 18,
+                  ),
+                ),
+              ),
+              Text(
+                widget._recipeModel.decoration ?? "Nenhuma descrição informada",
+                style: AppTextStyles.body.copyWith(color: AppColors.lightBeige),
+              ),
               const SizedBox(height: 25),
             ],
           ),
