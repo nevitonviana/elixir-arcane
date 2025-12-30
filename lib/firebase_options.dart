@@ -23,20 +23,11 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for ios - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return ios;
       case TargetPlatform.macOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return macos;
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -61,9 +52,41 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDvCj4mbcTFKisq-nnpiBuzrdBIJ_k4AIM',
-    appId: '1:103139468404:android:cbd7e27ccc99a040529d21',
+    appId: '1:103139468404:android:69f0aed97bfdb127529d21',
     messagingSenderId: '103139468404',
     projectId: 'pyflow-b18cb',
     storageBucket: 'pyflow-b18cb.firebasestorage.app',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyDboJd5T8_Av2mXX_Hrap8v_UBH5v1NW48',
+    appId: '1:103139468404:ios:208e6f6aebf11aa3529d21',
+    messagingSenderId: '103139468404',
+    projectId: 'pyflow-b18cb',
+    storageBucket: 'pyflow-b18cb.firebasestorage.app',
+    androidClientId: '103139468404-52mo2kv2q91an0e7607jp8kornqsc0qh.apps.googleusercontent.com',
+    iosClientId: '103139468404-nm55iqo1t0e56set35ju2ier72ulrem9.apps.googleusercontent.com',
+    iosBundleId: 'com.nevitonviana.elixirArcane',
+  );
+
+  static const FirebaseOptions macos = FirebaseOptions(
+    apiKey: 'AIzaSyDboJd5T8_Av2mXX_Hrap8v_UBH5v1NW48',
+    appId: '1:103139468404:ios:208e6f6aebf11aa3529d21',
+    messagingSenderId: '103139468404',
+    projectId: 'pyflow-b18cb',
+    storageBucket: 'pyflow-b18cb.firebasestorage.app',
+    androidClientId: '103139468404-52mo2kv2q91an0e7607jp8kornqsc0qh.apps.googleusercontent.com',
+    iosClientId: '103139468404-nm55iqo1t0e56set35ju2ier72ulrem9.apps.googleusercontent.com',
+    iosBundleId: 'com.nevitonviana.elixirArcane',
+  );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyB9PXih8pWcPZmaOKZBGEyIlW6jtom3YK4',
+    appId: '1:103139468404:web:f9ad8e4dc65ea770529d21',
+    messagingSenderId: '103139468404',
+    projectId: 'pyflow-b18cb',
+    authDomain: 'pyflow-b18cb.firebaseapp.com',
+    storageBucket: 'pyflow-b18cb.firebasestorage.app',
+    measurementId: 'G-J3VJ8EQ8GL',
   );
 }

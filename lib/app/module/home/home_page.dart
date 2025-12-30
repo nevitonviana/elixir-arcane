@@ -63,11 +63,11 @@ class _HomePageState extends State<HomePage> {
                   isSearch = !isSearch;
                 });
                 if (_searchTextEdi.text.isNotEmpty && isSearch) {
-                  _searchTextEdi.clear();
                   Modular.to.pushNamed(
                     Constants.SEARCHRESULTS,
                     arguments: Arguments(search: _searchTextEdi.text),
                   );
+                  _searchTextEdi.clear();
                 }
               },
               child: const Icon(

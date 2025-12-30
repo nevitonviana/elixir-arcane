@@ -104,6 +104,7 @@ class _AddDrinksState extends State<AddDrinkPage> {
                 text: 'Opcional - Descrição',
                 controller: _decorationTextEdi,
               ),
+              const SizedBox(height: 10),
               TextFieldCustom(
                 text: 'Modo de Preparo',
                 controller: _preparationMethodTextEdi,
@@ -111,21 +112,23 @@ class _AddDrinksState extends State<AddDrinkPage> {
               ),
               const SizedBox(height: 15),
               const GoodPractices(),
-              const SizedBox(height: 15),
-              ButtonCustom(
-                label: "salvar",
-                backgroundColor: AppColors.secondaryColor,
-                onPressed: () {
-                  if (_formKey.currentState!.validate()) {
-                    _addDrinkController.addDrink(
-                      ingredients: ingredients,
-                      name: _nameTextEdi.text,
-                      image: _linkImageTextEdi.text,
-                      decoration: _decorationTextEdi.text,
-                      preparationMethod: _preparationMethodTextEdi.text,
-                    );
-                  }
-                },
+              Padding(
+                padding: const EdgeInsets.only(top: 15,bottom: 35),
+                child: ButtonCustom(
+                  label: "salvar",
+                  backgroundColor: AppColors.secondaryColor,
+                  onPressed: () {
+                    if (_formKey.currentState!.validate()) {
+                      _addDrinkController.addDrink(
+                        ingredients: ingredients,
+                        name: _nameTextEdi.text,
+                        image: _linkImageTextEdi.text,
+                        decoration: _decorationTextEdi.text,
+                        preparationMethod: _preparationMethodTextEdi.text,
+                      );
+                    }
+                  },
+                ),
               ),
             ],
           ),

@@ -48,7 +48,8 @@ class ReceiptRepositoryImpl implements ReceiptRepository {
       }
       await _firestore
           .collection(Constants.DRINKSRECEIPTFIREBASE)
-          .add(recipe.toMap());
+          .doc(recipe.id)
+          .set(recipe.toMap());
       return successOfUnit();
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied' || e.code == 'unauthenticated') {

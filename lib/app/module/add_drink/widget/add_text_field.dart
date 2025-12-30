@@ -96,18 +96,20 @@ class _AddTextFieldState extends State<AddTextField> {
       children: [
         const SizedBox(height: 10),
         ...List.generate(_ingredientControllers.length, (index) {
-          return TextFieldCustom(
-            autofocus: true,
-            controller: _ingredientControllers[index],
-            validator: Validatorless.required('Campo Obrigatório!'),
-            text: '50ml De Rum',
-            onChanged: (_) => _notifyIngredientsChanged(),
-            onPressed: () {
-              _removeIngredientField(index);
-            },
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: TextFieldCustom(
+              autofocus: true,
+              controller: _ingredientControllers[index],
+              validator: Validatorless.required('Campo Obrigatório!'),
+              text: '50ml De Rum',
+              onChanged: (_) => _notifyIngredientsChanged(),
+              onPressed: () {
+                _removeIngredientField(index);
+              },
+            ),
           );
         }),
-        const SizedBox(height: 10),
         SizedBox(
           child: ButtonCustom(
             label: 'Adicionar Ingrediente',

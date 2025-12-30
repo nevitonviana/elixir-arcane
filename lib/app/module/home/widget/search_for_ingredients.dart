@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_modular/flutter_modular.dart';
 
+import '../../../core/helpers/arguments.dart';
+import '../../../core/helpers/constants.dart';
 import '../../../core/ui/themes/colors.dart';
 import '../../../core/ui/themes/text_styles.dart';
+import '../../../core/ui/widgets/loader_and_message.dart';
 import 'menu_ingredients.dart';
 import 'text_field_custom.dart';
 
@@ -13,9 +17,7 @@ class SearchForIngredients extends StatefulWidget {
 }
 
 class _SearchForIngredientsState extends State<SearchForIngredients> {
-  var ingredients = <String>['Limao', 'cabelo', 'rum'];
-
-  bool selecida = false;
+  var _ingredients = <String>[];
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +30,23 @@ class _SearchForIngredientsState extends State<SearchForIngredients> {
           style: AppTextStyles.titleH2.copyWith(color: AppColors.accent),
         ),
         centerTitle: true,
+        actions: [
+          IconButton(
+            onPressed: () {
+              if (_ingredients.isEmpty) {
+                LoaderAndMessage.messageInfo(
+                  'Adicione ao menos um ingrediente',
+                );
+                return;
+              }
+              Modular.to.popAndPushNamed(
+                Constants.SEARCHRESULTS,
+                arguments: Arguments(ingredientsSearch: _ingredients),
+              );
+            },
+            icon: const Icon(Icons.search_rounded, size: 35),
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         child: Container(
@@ -42,13 +61,16 @@ class _SearchForIngredientsState extends State<SearchForIngredients> {
                   children: [
                     Expanded(
                       flex: 14,
-                      child: TextFieldCustom(text: 'Buscar', controller: controller),
+                      child: TextFieldCustom(
+                        text: 'Nome do Ingrediente',
+                        controller: controller,
+                      ),
                     ),
                     Expanded(
                       flex: 2,
                       child: IconButton(
                         onPressed: () {
-                          ingredients.add(controller.text);
+                          _ingredients.add(controller.text);
                           controller.clear();
                           setState(() {});
                         },
@@ -73,9 +95,9 @@ class _SearchForIngredientsState extends State<SearchForIngredients> {
                 height: 80,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  itemCount: ingredients.length,
+                  itemCount: _ingredients.length,
                   itemBuilder: (_, index) {
-                    final ingredient = ingredients[index];
+                    final ingredient = _ingredients[index];
                     return Padding(
                       padding: const EdgeInsets.only(right: 10),
                       child: Chip(
@@ -88,7 +110,7 @@ class _SearchForIngredientsState extends State<SearchForIngredients> {
                           ),
                         ),
                         onDeleted: () {
-                          ingredients.removeAt(index);
+                          _ingredients.removeAt(index);
                           setState(() {});
                         },
                       ),
@@ -103,7 +125,13 @@ class _SearchForIngredientsState extends State<SearchForIngredients> {
                 ),
               ),
               const SizedBox(height: 10),
-              const MenuIngredients(),
+              MenuIngredients(
+                onIngredientsChanged: (value) {
+                  setState(() {
+                    _ingredients = value;
+                  });
+                },
+              ),
             ],
           ),
         ),

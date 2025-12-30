@@ -6,15 +6,35 @@ import 'card_ingredient.dart';
 import 'list_ingredients.dart';
 
 class MenuIngredients extends StatefulWidget {
-  const MenuIngredients({super.key});
+
+  const MenuIngredients({super.key, required this.onIngredientsChanged});
+  final Function(List<String>) onIngredientsChanged;
 
   @override
   State<MenuIngredients> createState() => _MenuIngredientsState();
 }
 
 class _MenuIngredientsState extends State<MenuIngredients> {
-  var ingredients = <String>[];
-  bool selecida = false;
+  var listIngredients = <String>[];
+
+  bool _isSelected({required String ingredient}) {
+    if (listIngredients.contains(ingredient)) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  void _selectAndRemove({required String ingredient}) {
+    setState(() {
+      if (listIngredients.contains(ingredient)) {
+        listIngredients.remove(ingredient);
+      } else {
+        listIngredients.add(ingredient);
+      }
+    });
+    widget.onIngredientsChanged(listIngredients);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,15 +56,9 @@ class _MenuIngredientsState extends State<MenuIngredients> {
               return CardIngredient(
                 label: ingredient,
                 onSelected: (value) {
-                  setState(() {
-                    selecida = value;
-                    if (!false) ingredients.add(ingredient);
-                    if (!value) {
-                      ingredients.remove(ingredient);
-                    }
-                  });
+                  _selectAndRemove(ingredient: ingredient);
                 },
-                selected: selecida,
+                selected: _isSelected(ingredient: ingredient),
               );
             },
           ),
@@ -63,15 +77,9 @@ class _MenuIngredientsState extends State<MenuIngredients> {
               return CardIngredient(
                 label: ingredient,
                 onSelected: (value) {
-                  setState(() {
-                    selecida = value;
-                    if (!false) ingredients.add(ingredient);
-                    if (!value) {
-                      ingredients.remove(ingredient);
-                    }
-                  });
+                  _selectAndRemove(ingredient: ingredient);
                 },
-                selected: selecida,
+                selected: _isSelected(ingredient: ingredient),
               );
             },
           ),
@@ -90,15 +98,9 @@ class _MenuIngredientsState extends State<MenuIngredients> {
               return CardIngredient(
                 label: ingredient,
                 onSelected: (value) {
-                  setState(() {
-                    selecida = value;
-                    if (!false) ingredients.add(ingredient);
-                    if (!value) {
-                      ingredients.remove(ingredient);
-                    }
-                  });
+                  _selectAndRemove(ingredient: ingredient);
                 },
-                selected: selecida,
+                selected: _isSelected(ingredient: ingredient),
               );
             },
           ),
@@ -117,15 +119,9 @@ class _MenuIngredientsState extends State<MenuIngredients> {
               return CardIngredient(
                 label: ingredient,
                 onSelected: (value) {
-                  setState(() {
-                    selecida = value;
-                    if (!false) ingredients.add(ingredient);
-                    if (!value) {
-                      ingredients.removeAt(index);
-                    }
-                  });
+                  _selectAndRemove(ingredient: ingredient);
                 },
-                selected: selecida,
+                selected: _isSelected(ingredient: ingredient),
               );
             },
           ),

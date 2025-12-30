@@ -1,11 +1,1 @@
-{
-  "firestore": {
-    "database": "(default)",
-    "location": "nam5",
-    "rules": "firestore.rules",
-    "indexes": "firestore.indexes.json"
-  },
-  "storage": {
-    "rules": "storage.rules"
-  }
-}
+{"firestore":{"database":"(default)","location":"nam5","rules":"firestore.rules","indexes":"firestore.indexes.json"},"storage":{"rules":"storage.rules"},"flutter":{"platforms":{"android":{"default":{"projectId":"pyflow-b18cb","appId":"1:103139468404:android:69f0aed97bfdb127529d21","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"pyflow-b18cb","configurations":{"android":"1:103139468404:android:69f0aed97bfdb127529d21","ios":"1:103139468404:ios:208e6f6aebf11aa3529d21","macos":"1:103139468404:ios:208e6f6aebf11aa3529d21","web":"1:103139468404:web:83753ea8971ab902529d21","windows":"1:103139468404:web:f9ad8e4dc65ea770529d21"}}}}}}

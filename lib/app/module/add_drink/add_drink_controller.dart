@@ -44,7 +44,7 @@ abstract class AddDrinkControllerBase with Store {
         Modular.to.pop();
         break;
       case Failure<Unit>():
-        LoaderAndMessage.messageError("Erro ao salvar drink");
+        LoaderAndMessage.messageError(result.error.toString());
         break;
     }
   }

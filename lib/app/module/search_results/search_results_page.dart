@@ -6,7 +6,6 @@ import '../../core/helpers/arguments.dart';
 import '../../core/helpers/constants.dart';
 import '../../core/ui/themes/colors.dart';
 import '../../core/ui/themes/text_styles.dart';
-import '../../models/recipe_model.dart';
 import '../home/widget/card_custom.dart';
 import 'search_results_controller.dart';
 
