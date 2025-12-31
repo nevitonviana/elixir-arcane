@@ -39,24 +39,18 @@ class ReceiptServiceImpl implements ReceiptService {
     List<String> ingredients,
   ) async {
     try {
-      print('Buscando receitas com ingredientes: $ingredients');
 
       final search = ingredients.map(normalize).toList();
-      print('Ingredientes normalizados: $search');
       final filtered = _listReceipts.where((recipe) {
         final recipeIngredients = recipe.ingredients.map(normalize).toList();
-        print('Ingredientes da receita normalizados: $recipeIngredients');
         // Verifica se TODOS os ingredientes buscados estão na receita
         final hasAll = search.every((ingBuscado) {
-          print('Comparando ingrediente buscado: $ingBuscado');
           return recipeIngredients.any(
             (ingReceita){
-              print('Comparando ingrediente receita: $ingReceita');
               return FuzzyMatching().fuzzyMatch(ingBuscado, ingReceita);
             },
           );
         });
-        print('Resultado da comparação: $hasAll');
         return hasAll;
       }).toList();
 

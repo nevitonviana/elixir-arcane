@@ -2,12 +2,14 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:validatorless/validatorless.dart';
 
 import '../../core/image_picker/images_picker_custom.dart';
 import '../../core/ui/themes/colors.dart';
 import '../../core/ui/themes/text_styles.dart';
 import '../../core/ui/widgets/button_custom.dart';
+import '../../core/ui/widgets/loader_and_message.dart';
 import '../home/widget/text_field_custom.dart';
 import 'add_drink_controller.dart';
 import 'widget/add_text_field.dart';
@@ -30,7 +32,16 @@ class _AddDrinksState extends State<AddDrinkPage> {
 
   List<String> ingredients = [];
 
-  dynamic image;
+  XFile? image;
+
+  @override
+  void dispose() {
+    _nameTextEdi.dispose();
+    _preparationMethodTextEdi.dispose();
+    _linkImageTextEdi.dispose();
+    _decorationTextEdi.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,13 +64,17 @@ class _AddDrinksState extends State<AddDrinkPage> {
                 padding: const EdgeInsetsGeometry.only(top: 45, bottom: 15),
                 child: InkWell(
                   onTap: () async {
-                    image = await ImagePickerCustom().getImage();
-                    setState(() {});
+                    final result = await ImagePickerCustom().getImage();
+                    result.when(
+                      success: (file) => setState(() => image = file),
+                      failure: (exception) =>
+                          LoaderAndMessage.messageError(exception.toString()),
+                    );
                   },
                   child: Center(
                     child: image != null
                         ? Image.file(
-                            File(image.value!.path),
+                            File(image!.path),
                             height: 185,
                             width: 300,
                             fit: BoxFit.cover,
@@ -113,7 +128,7 @@ class _AddDrinksState extends State<AddDrinkPage> {
               const SizedBox(height: 15),
               const GoodPractices(),
               Padding(
-                padding: const EdgeInsets.only(top: 15,bottom: 35),
+                padding: const EdgeInsets.only(top: 15, bottom: 35),
                 child: ButtonCustom(
                   label: "salvar",
                   backgroundColor: AppColors.secondaryColor,
@@ -122,7 +137,7 @@ class _AddDrinksState extends State<AddDrinkPage> {
                       _addDrinkController.addDrink(
                         ingredients: ingredients,
                         name: _nameTextEdi.text,
-                        image: _linkImageTextEdi.text,
+                        image: image?.path,
                         decoration: _decorationTextEdi.text,
                         preparationMethod: _preparationMethodTextEdi.text,
                       );

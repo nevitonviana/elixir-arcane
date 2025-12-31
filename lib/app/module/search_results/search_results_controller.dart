@@ -21,17 +21,15 @@ abstract class SearchResultsControllerBase with Store {
 
   @action
   Future<void> searchDrink({required String query}) async {
-    print('query: $query');
     listReceipts.clear();
     LoaderAndMessage.loaderShow("Buscando...");
     final result = await _receiptService.searchReceipts(query);
-    print('result: $result');
     switch (result) {
       case Success<List<RecipeModel>>():
         listReceipts = result.value;
         break;
       case Failure<List<RecipeModel>>():
-        LoaderAndMessage.messageError(result.error.toString());
+        LoaderAndMessage.messageError(result.exception.toString());
         break;
     }
     LoaderAndMessage.loaderHide();
@@ -51,7 +49,7 @@ abstract class SearchResultsControllerBase with Store {
         listReceipts = result.value;
         break;
       case Failure<List<RecipeModel>>():
-        LoaderAndMessage.messageError(result.error.toString());
+        LoaderAndMessage.messageError(result.exception.toString());
         break;
     }
     LoaderAndMessage.loaderHide();

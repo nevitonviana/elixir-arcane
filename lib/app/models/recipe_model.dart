@@ -1,5 +1,4 @@
 class RecipeModel {
-
   factory RecipeModel.fromMap(Map<String, dynamic> map) {
     return RecipeModel(
       id: map['id']?.toString() ?? '',
@@ -10,6 +9,7 @@ class RecipeModel {
       decoration: map['decoration']?.toString(),
     );
   }
+
   const RecipeModel({
     required this.id,
     required this.name,
@@ -18,11 +18,12 @@ class RecipeModel {
     this.image,
     this.decoration,
   });
+
   final String id;
   final String name;
   final List<String> ingredients;
   final String? preparationMethod;
-  final String? image;
+  final dynamic image;
   final String? decoration;
 
   @override
@@ -36,12 +37,13 @@ class RecipeModel {
         ' decoration: $decoration,'
         '}';
   }
+
   RecipeModel copyWith({
     String? id,
     String? name,
     List<String>? ingredients,
     String? preparationMethod,
-    String? image,
+    dynamic image,
     String? decoration,
   }) {
     return RecipeModel(

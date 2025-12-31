@@ -24,7 +24,7 @@ abstract class LoginControllerBase with Store {
         Modular.to.pushNamedAndRemoveUntil(Constants.HOME, (route) => false);
         break;
       case Failure<Unit>():
-        LoaderAndMessage.messageError(result.error.toString());
+        LoaderAndMessage.messageError(result.exception.toString());
         break;
     }
     LoaderAndMessage.loaderHide();

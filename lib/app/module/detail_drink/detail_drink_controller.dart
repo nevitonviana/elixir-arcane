@@ -23,10 +23,9 @@ abstract class DetailDrinkControllerBase with Store {
       case Success<Unit>():
         LoaderAndMessage.messageInfo("Drink deletado com sucesso!");
         Modular.to.pop();
-        Modular.to.pop();
         break;
       case Failure<Unit>():
-        LoaderAndMessage.messageError(result.error.toString());
+        LoaderAndMessage.messageError(result.exception.toString());
         break;
     }
     LoaderAndMessage.loaderHide();

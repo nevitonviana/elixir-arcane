@@ -224,8 +224,8 @@ void main() {
       expect(result, isA<Failure<Unit>>());
 
       final failure = result as Failure<Unit>;
-      expect(failure.error, isA<DataExceptions>());
-      expect((failure.error as DataExceptions).message, 'Permissão negada');
+      expect(failure.exception, isA<DataExceptions>());
+      expect((failure.exception as DataExceptions).message, 'Permissão negada');
     });
   });
 

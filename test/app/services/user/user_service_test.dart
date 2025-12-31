@@ -26,7 +26,7 @@ void main() {
       'should delegate login call to repository and return Success',
       () async {
         // Arrange
-        final expectedResult = Success<Unit>(Unit());
+        final expectedResult = const Success<Unit>(Unit());
         when(
           () => mockUserRepository.login(testEmail, testPassword),
         ).thenAnswer((_) async => expectedResult);
@@ -72,7 +72,7 @@ void main() {
       const password = 'test123';
       when(
         () => mockUserRepository.login(email, password),
-      ).thenAnswer((_) async => Success<Unit>(Unit()));
+      ).thenAnswer((_) async => const Success<Unit>(Unit()));
 
       // Act
       await userService.login(email, password);
@@ -90,7 +90,7 @@ void main() {
       'should delegate register call to repository and return Success',
       () async {
         // Arrange
-        final expectedResult = Success<Unit>(Unit());
+        final expectedResult = const Success<Unit>(Unit());
         when(
           () => mockUserRepository.register(testEmail, testPassword),
         ).thenAnswer((_) async => expectedResult);
@@ -135,7 +135,7 @@ void main() {
       'should delegate logout call to repository and return Success',
       () async {
         // Arrange
-        final expectedResult = Success<Unit>(Unit());
+        final expectedResult = const Success<Unit>(Unit());
         when(
           () => mockUserRepository.logout(),
         ).thenAnswer((_) async => expectedResult);
@@ -176,7 +176,7 @@ void main() {
       // Arrange
       const emptyEmail = '';
       const emptyPassword = '';
-      final expectedResult = Success<Unit>(Unit());
+      final expectedResult = const Success<Unit>(Unit());
       when(
         () => mockUserRepository.login(emptyEmail, emptyPassword),
       ).thenAnswer((_) async => expectedResult);
@@ -195,7 +195,7 @@ void main() {
       // Arrange
       const emailWithSpecialChars = 'test+special@example.com';
       const password = 'password123';
-      final expectedResult = Success<Unit>(Unit());
+      final expectedResult = const Success<Unit>(Unit());
       when(
         () => mockUserRepository.login(emailWithSpecialChars, password),
       ).thenAnswer((_) async => expectedResult);
@@ -215,7 +215,7 @@ void main() {
       const email = 'test@example.com';
       final longPassword = List.filled(100, 'a').join();
       // Password com 100 caracteres
-      final expectedResult = Success<Unit>(Unit());
+      final expectedResult = const Success<Unit>(Unit());
       when(
         () => mockUserRepository.login(email, longPassword),
       ).thenAnswer((_) async => expectedResult);
@@ -242,12 +242,12 @@ void main() {
         _,
       ) async {
         loginCalled = true;
-        return Success<Unit>(Unit());
+        return const Success<Unit>(Unit());
       });
 
       when(() => mockUserRepository.logout()).thenAnswer((_) async {
         logoutCalled = true;
-        return Success<Unit>(Unit());
+        return const Success<Unit>(Unit());
       });
 
       // Act
@@ -274,7 +274,7 @@ void main() {
 
       when(() => mockUserRepository.logout()).thenAnswer((_) async {
         logoutCalled = true;
-        return Success<Unit>(Unit());
+        return const Success<Unit>(Unit());
       });
 
       // Act
@@ -291,7 +291,7 @@ void main() {
   group('', () {
     test('verifyLogin should call repository and return its result', () async {
       // 1. Arrange (Preparar)
-      final expectedResult =  Success<Unit>(Unit());
+      final expectedResult =  const Success<Unit>(Unit());
 
       when(() => mockUserRepository.verifyLogin())
           .thenAnswer((_) async => expectedResult);

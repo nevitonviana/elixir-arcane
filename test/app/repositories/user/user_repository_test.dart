@@ -72,9 +72,9 @@ void main() {
         // Assert
         expect(result, isA<Failure<Unit>>());
         final failure = result as Failure<Unit>;
-        expect(failure.error, isA<DataExceptions>());
+        expect(failure.exception, isA<DataExceptions>());
         expect(
-          (failure.error as DataExceptions).message,
+          (failure.exception as DataExceptions).message,
           'Usuario não encontrado',
         );
       },
@@ -102,8 +102,8 @@ void main() {
         // Assert
         expect(result, isA<Failure<Unit>>());
         final failure = result as Failure<Unit>;
-        expect(failure.error, isA<DataExceptions>());
-        expect((failure.error as DataExceptions).message, 'Senha incorreta');
+        expect(failure.exception, isA<DataExceptions>());
+        expect((failure.exception as DataExceptions).message, 'Senha incorreta');
       },
     );
 
@@ -129,9 +129,9 @@ void main() {
         // Assert
         expect(result, isA<Failure<Unit>>());
         final failure = result as Failure<Unit>;
-        expect(failure.error, isA<DataExceptions>());
+        expect(failure.exception, isA<DataExceptions>());
         expect(
-          (failure.error as DataExceptions).message,
+          (failure.exception as DataExceptions).message,
           'Erro ao fazer login',
         );
       },
@@ -154,9 +154,9 @@ void main() {
         // Assert
         expect(result, isA<Failure<Unit>>());
         final failure = result as Failure<Unit>;
-        expect(failure.error, isA<DataExceptions>());
+        expect(failure.exception, isA<DataExceptions>());
         expect(
-          (failure.error as DataExceptions).message,
+          (failure.exception as DataExceptions).message,
           'Erro ao fazer login',
         );
       },
@@ -212,8 +212,8 @@ void main() {
         // Assert
         expect(result, isA<Failure<Unit>>());
         final failure = result as Failure<Unit>;
-        expect(failure.error, isA<DataExceptions>());
-        expect((failure.error as DataExceptions).message, 'Senha fraca');
+        expect(failure.exception, isA<DataExceptions>());
+        expect((failure.exception as DataExceptions).message, 'Senha fraca');
       },
     );
 
@@ -239,8 +239,8 @@ void main() {
         // Assert
         expect(result, isA<Failure<Unit>>());
         final failure = result as Failure<Unit>;
-        expect(failure.error, isA<DataExceptions>());
-        expect((failure.error as DataExceptions).message, 'Email já em uso');
+        expect(failure.exception, isA<DataExceptions>());
+        expect((failure.exception as DataExceptions).message, 'Email já em uso');
       },
     );
 
@@ -266,9 +266,9 @@ void main() {
         // Assert
         expect(result, isA<Failure<Unit>>());
         final failure = result as Failure<Unit>;
-        expect(failure.error, isA<DataExceptions>());
+        expect(failure.exception, isA<DataExceptions>());
         expect(
-          (failure.error as DataExceptions).message,
+          (failure.exception as DataExceptions).message,
           'Erro ao cadastrar usuário',
         );
       },
@@ -302,9 +302,9 @@ void main() {
         // Assert
         expect(result, isA<Failure<Unit>>());
         final failure = result as Failure<Unit>;
-        expect(failure.error, isA<DataExceptions>());
+        expect(failure.exception, isA<DataExceptions>());
         expect(
-          (failure.error as DataExceptions).message,
+          (failure.exception as DataExceptions).message,
           'Erro ao fazer logout',
         );
       },
@@ -363,7 +363,7 @@ void main() {
         expect(result, isA<Failure<Unit>>());
         final failure = result as Failure<Unit>;
         expect(
-          (failure.error as DataExceptions).message,
+          (failure.exception as DataExceptions).message,
           testCase['expectedMessage'],
         );
       }
@@ -379,7 +379,7 @@ void main() {
       // Assert
       expect(result, isA<Failure<Unit>>());
       final failure = result as Failure<Unit>;
-      expect((failure.error as DataExceptions).message, 'Erro ao fazer login');
+      expect((failure.exception as DataExceptions).message, 'Erro ao fazer login');
     });
 
     test('should succeed when uid access succeeds', () async {
@@ -407,7 +407,7 @@ void main() {
       // Assert
       expect(result, isA<Failure<Unit>>());
       final failure = result as Failure<Unit>;
-      expect((failure.error as DataExceptions).message, 'Erro ao fazer login');
+      expect((failure.exception as DataExceptions).message, 'Erro ao fazer login');
     });
   });
 

@@ -101,9 +101,9 @@ void main() {
       expect(result, isA<Failure<List<RecipeModel>>>());
 
       final failureResult = result as Failure<List<RecipeModel>>;
-      expect(failureResult.error, isA<DataExceptions>());
+      expect(failureResult.exception, isA<DataExceptions>());
       expect(
-        (failureResult.error as DataExceptions).message,
+        (failureResult.exception as DataExceptions).message,
         'Error getting recipes',
       );
     });
@@ -399,7 +399,7 @@ void main() {
     test('should delegate to repository', () async {
       // Arrange
       final recipe = createRecipe();
-      final expectedResult = Success<Unit>(Unit());
+      final expectedResult = const Success<Unit>(Unit());
 
       when(
         () => mockReceiptRepository.addReceipt(recipe),
@@ -435,7 +435,7 @@ void main() {
     test('should delegate to repository', () async {
       // Arrange
       final recipe = createRecipe();
-      final expectedResult = Success<Unit>(Unit());
+      final expectedResult = const Success<Unit>(Unit());
 
       when(
         () => mockReceiptRepository.updateReceipt(recipe),
@@ -454,7 +454,7 @@ void main() {
     test('should delegate to repository', () async {
       // Arrange
       final recipe = createRecipe();
-      final expectedResult = Success<Unit>(Unit());
+      final expectedResult = const Success<Unit>(Unit());
 
       when(
         () => mockReceiptRepository.deleteReceipt(recipe),
@@ -507,7 +507,7 @@ void main() {
         ).thenAnswer((_) async => Success(recipes));
         when(
           () => mockReceiptRepository.addReceipt(any()),
-        ).thenAnswer((_) async => Success<Unit>(Unit()));
+        ).thenAnswer((_) async => const Success<Unit>(Unit()));
 
         // Carregar cache inicial
         await receiptService.getReceipts();

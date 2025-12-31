@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
@@ -19,6 +21,8 @@ class ReceiptRepositoryImpl implements ReceiptRepository {
   @override
   Future<Result<List<RecipeModel>>> getReceipts() async {
     try {
+      // await _firestore.collection('images').get();
+
       final result = await _firestore
           .collection(Constants.DRINKSRECEIPTFIREBASE)
           .get();
@@ -43,8 +47,8 @@ class ReceiptRepositoryImpl implements ReceiptRepository {
   @override
   Future<Result<Unit>> addReceipt(RecipeModel recipe) async {
     try {
-      if (recipe.image != null && recipe.image!.isNotEmpty) {
-        _storage.ref().child(recipe.image.toString());
+      if (recipe.image != null && recipe.image == Path) {
+        _storage.ref().child(recipe.name).child(recipe.image);
       }
       await _firestore
           .collection(Constants.DRINKSRECEIPTFIREBASE)

@@ -27,7 +27,7 @@ class ImageCaches extends StatelessWidget {
         color: Colors.transparent,
         child: const Center(child: CircularProgressIndicator()),
       ),
-      errorWidget: (_, __, ___) => _fallbackImage(),
+      errorWidget: (_, _, _) => _fallbackImage(),
       imageBuilder: (context, imageProvider) => Container(
         height: 190,
         width: double.infinity,
