@@ -47,6 +47,21 @@ mixin _$HomeController on HomeControllerBase, Store {
     return _$getReceiptsAsyncAction.run(() => super.getReceipts());
   }
 
+  late final _$updateListAsyncAction = AsyncAction(
+    'HomeControllerBase.updateList',
+    context: context,
+  );
+
+  @override
+  Future<void> updateList({
+    required RecipeModel recipe,
+    required String action,
+  }) {
+    return _$updateListAsyncAction.run(
+      () => super.updateList(recipe: recipe, action: action),
+    );
+  }
+
   @override
   String toString() {
     return '''

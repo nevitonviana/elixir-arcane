@@ -41,7 +41,7 @@ abstract class AddDrinkControllerBase with Store {
     switch (result) {
       case Success<Unit>():
         LoaderAndMessage.messageInfo("Drink salvo com sucesso!");
-        Modular.to.pop();
+        Modular.to.pop(recipeModel);
         break;
       case Failure<Unit>():
         LoaderAndMessage.messageError(result.exception.toString());

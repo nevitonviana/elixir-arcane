@@ -22,6 +22,14 @@ class DetailDrinkPage extends StatefulWidget {
 class _DetailDrinkPageState extends State<DetailDrinkPage> {
   final _controller = Modular.get<DetailDrinkController>();
 
+  String _isNotNull(String? decoration) {
+    if (decoration != null && decoration.isNotEmpty) {
+      return decoration;
+    } else {
+      return "Nenhuma descrição informada";
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -102,7 +110,7 @@ class _DetailDrinkPageState extends State<DetailDrinkPage> {
                 ),
               ),
               Text(
-                widget._recipeModel.preparationMethod!,
+                _isNotNull(widget._recipeModel.preparationMethod),
                 style: AppTextStyles.body.copyWith(color: AppColors.lightBeige),
               ),
               Padding(
@@ -116,7 +124,7 @@ class _DetailDrinkPageState extends State<DetailDrinkPage> {
                 ),
               ),
               Text(
-                widget._recipeModel.decoration ?? "Nenhuma descrição informada",
+                _isNotNull(widget._recipeModel.decoration),
                 style: AppTextStyles.body.copyWith(color: AppColors.lightBeige),
               ),
               const SizedBox(height: 25),

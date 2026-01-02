@@ -13,7 +13,7 @@ class DetailDrinkController = DetailDrinkControllerBase
 
 abstract class DetailDrinkControllerBase with Store {
   DetailDrinkControllerBase({required ReceiptService receiptService})
-      : _receiptService = receiptService;
+    : _receiptService = receiptService;
   final ReceiptService _receiptService;
 
   Future<void> deleteDrink(RecipeModel recipe) async {
@@ -23,6 +23,7 @@ abstract class DetailDrinkControllerBase with Store {
       case Success<Unit>():
         LoaderAndMessage.messageInfo("Drink deletado com sucesso!");
         Modular.to.pop();
+        Modular.to.pop(recipe);
         break;
       case Failure<Unit>():
         LoaderAndMessage.messageError(result.exception.toString());

@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:mobx/mobx.dart';
 
@@ -55,5 +57,20 @@ abstract class HomeControllerBase with Store {
         break;
     }
     LoaderAndMessage.loaderHide();
+  }
+
+  @action
+  Future<void> updateList({
+    required RecipeModel recipe,
+    required String action,
+  }) async {
+    switch (action) {
+      case 'add':
+        listReceipts.add(recipe);
+        break;
+      case 'delete':
+        listReceipts.remove(recipe);
+        break;
+    }
   }
 }

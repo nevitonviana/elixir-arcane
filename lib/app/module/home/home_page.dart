@@ -7,6 +7,7 @@ import '../../core/helpers/arguments.dart';
 import '../../core/helpers/constants.dart';
 import '../../core/ui/themes/colors.dart';
 import '../../core/ui/themes/text_styles.dart';
+import '../../models/recipe_model.dart';
 import 'home_controller.dart';
 import 'widget/card_custom.dart';
 import 'widget/drawer_custom.dart';
@@ -47,8 +48,11 @@ class _HomePageState extends State<HomePage> {
       floatingActionButtonAnimator: FloatingActionButtonAnimator.scaling,
       floatingActionButton: FloatingActionButton(
         backgroundColor: AppColors.secondaryAccentColor,
-        onPressed: () {
-          Navigator.of(context).pushNamed(Constants.ADDDRINKS);
+        onPressed: () async {
+        final result = await  Navigator.of(context).pushNamed(Constants.ADDDRINKS);
+        if (result != null) {
+          _homeController.updateList(recipe: result as RecipeModel, action: 'add');
+        }
         },
         child: const Icon(Icons.add, size: 35),
       ),
@@ -95,6 +99,7 @@ class _HomePageState extends State<HomePage> {
       ),
       body: Container(
         color: Colors.transparent,
+        padding: const EdgeInsetsGeometry.only(bottom: 40),
         child: Observer(
           builder: (BuildContext context) {
             return RefreshIndicator(
@@ -118,13 +123,20 @@ class _HomePageState extends State<HomePage> {
                       itemBuilder: (context, index) {
                         final drink = _homeController.listReceipts[index];
                         return CardCustom(
-                          onTap: () {
-                            Navigator.of(context).pushNamed(
-                              Constants.DETAILDRINK,
-                              arguments: drink,
-                            );
+                          onTap: () async {
+                            final result = await Navigator.of(context)
+                                .pushNamed(
+                                  Constants.DETAILDRINK,
+                                  arguments: drink,
+                                );
+                            if (result != null) {
+                              _homeController.updateList(
+                                recipe: result as RecipeModel,
+                                action: 'delete',
+                              );
+                            }
                           },
-                          imageUrl: drink.image!,
+                          imageUrl: drink.image,
                           title: drink.name,
                         );
                       },

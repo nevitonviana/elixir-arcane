@@ -12,7 +12,7 @@ class CardCustom extends StatelessWidget {
     required this.title,
     required this.onTap,
   });
-  final String imageUrl;
+  final String? imageUrl;
   final String title;
   final VoidCallback onTap;
 

@@ -77,7 +77,7 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
                             context,
                           ).pushNamed(Constants.DETAILDRINK, arguments: drink);
                         },
-                        imageUrl: drink.image!,
+                        imageUrl: drink.image,
                         title: drink.name,
                       );
                     },
