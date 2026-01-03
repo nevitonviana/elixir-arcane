@@ -5,13 +5,13 @@ import '../../../core/ui/themes/text_styles.dart';
 import '../../../core/ui/widgets/image_cache.dart';
 
 class CardCustom extends StatelessWidget {
-
   const CardCustom({
     super.key,
     required this.imageUrl,
     required this.title,
     required this.onTap,
   });
+
   final String? imageUrl;
   final String title;
   final VoidCallback onTap;
@@ -35,6 +35,8 @@ class CardCustom extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 5),
               child: Text(
                 title,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
                 style: AppTextStyles.titleH3.copyWith(
                   color: Colors.black,
                   overflow: TextOverflow.ellipsis,

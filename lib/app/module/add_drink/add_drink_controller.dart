@@ -48,4 +48,20 @@ abstract class AddDrinkControllerBase with Store {
         break;
     }
   }
+
+  Future<void> updateDrink(RecipeModel recipe) async {
+    LoaderAndMessage.loaderShow("Salvando...");
+    final result = await _receiptService.updateReceipt(recipe);
+
+    result.when(
+      success: (value) {
+        LoaderAndMessage.messageInfo("Drink Atualizado com sucesso!");
+        Modular.to.pop(recipe);
+      },
+      failure: (exception) {
+        LoaderAndMessage.messageError(exception.toString());
+      },
+    );
+    LoaderAndMessage.loaderHide();
+  }
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
+import '../../core/helpers/arguments.dart';
+import '../../core/helpers/constants.dart';
 import '../../core/ui/themes/colors.dart';
 import '../../core/ui/themes/text_styles.dart';
 import '../../core/ui/widgets/image_cache.dart';
@@ -21,6 +23,7 @@ class DetailDrinkPage extends StatefulWidget {
 
 class _DetailDrinkPageState extends State<DetailDrinkPage> {
   final _controller = Modular.get<DetailDrinkController>();
+  late RecipeModel _recipeModel;
 
   String _isNotNull(String? decoration) {
     if (decoration != null && decoration.isNotEmpty) {
@@ -31,9 +34,30 @@ class _DetailDrinkPageState extends State<DetailDrinkPage> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    _recipeModel = widget._recipeModel;
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          onPressed: () {
+            print('voltar');
+            if (_recipeModel == widget._recipeModel) {
+              print('voltar sem mudar');
+              Navigator.of(context).pop();
+            } else {
+              print('voltar com mudar');
+              Navigator.of(context).pop(
+                Arguments.updateList(recipe: _recipeModel, action: 'update'),
+              );
+            }
+          },
+          icon: const Icon(Icons.arrow_back_ios, color: AppColors.accent),
+        ),
         iconTheme: const IconThemeData(color: AppColors.accent),
         centerTitle: true,
         title: Text(
@@ -41,22 +65,42 @@ class _DetailDrinkPageState extends State<DetailDrinkPage> {
           style: AppTextStyles.titleH2.copyWith(color: AppColors.accent),
         ),
         actions: [
-          Padding(
-            padding: const EdgeInsetsGeometry.only(right: 5),
-            child: IconButton(
-              icon: const Icon(
-                Icons.delete_rounded,
-                color: AppColors.redColor,
-                size: 30,
+          PopupMenuButton(
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                onTap: () async {
+                  RecipeModel result =
+                      await Modular.to.pushNamed(
+                            Constants.ADDDRINKS,
+                            arguments: _recipeModel,
+                          )
+                          as RecipeModel;
+                  _recipeModel = result;
+                  setState(() {});
+                },
+                child: const ListTile(
+                  leading: Icon(Icons.edit, color: AppColors.accent),
+                  title: Text("Editar Drink"),
+                ),
               ),
-              onPressed: () {
-                LoaderAndMessage.deleteConfirm(
-                  onDelete: () => _controller.deleteDrink(widget._recipeModel),
-                  message: widget._recipeModel.name,
-                  context: context,
-                );
-              },
-            ),
+              PopupMenuItem(
+                onTap: () {
+                  LoaderAndMessage.deleteConfirm(
+                    onDelete: () => _controller.deleteDrink(_recipeModel),
+                    message: _recipeModel.name,
+                    context: context,
+                  );
+                },
+                child: const ListTile(
+                  leading: Icon(
+                    Icons.delete_rounded,
+                    color: AppColors.redColor,
+                    size: 30,
+                  ),
+                  title: Text('Deletar Drink'),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -69,12 +113,12 @@ class _DetailDrinkPageState extends State<DetailDrinkPage> {
             children: [
               SizedBox(
                 width: double.infinity,
-                child: ImageCaches(imageUrl: widget._recipeModel.image),
+                child: ImageCaches(imageUrl: _recipeModel.image),
               ),
               Padding(
                 padding: const EdgeInsetsGeometry.symmetric(vertical: 20),
                 child: Text(
-                  widget._recipeModel.name,
+                  _recipeModel.name,
                   style: AppTextStyles.titleH2.copyWith(
                     fontSize: 30,
                     color: AppColors.accent,
@@ -91,10 +135,10 @@ class _DetailDrinkPageState extends State<DetailDrinkPage> {
               ListView.builder(
                 physics: const ScrollPhysics(parent: BouncingScrollPhysics()),
                 shrinkWrap: true,
-                itemCount: widget._recipeModel.ingredients.length,
+                itemCount: _recipeModel.ingredients.length,
                 padding: const EdgeInsets.only(top: 20),
                 itemBuilder: (context, index) {
-                  final ingredient = widget._recipeModel.ingredients[index];
+                  final ingredient = _recipeModel.ingredients[index];
                   return Ingredient(ingredient: ingredient);
                 },
               ),
@@ -110,7 +154,7 @@ class _DetailDrinkPageState extends State<DetailDrinkPage> {
                 ),
               ),
               Text(
-                _isNotNull(widget._recipeModel.preparationMethod),
+                _isNotNull(_recipeModel.preparationMethod),
                 style: AppTextStyles.body.copyWith(color: AppColors.lightBeige),
               ),
               Padding(
@@ -124,7 +168,7 @@ class _DetailDrinkPageState extends State<DetailDrinkPage> {
                 ),
               ),
               Text(
-                _isNotNull(widget._recipeModel.decoration),
+                _isNotNull(_recipeModel.decoration),
                 style: AppTextStyles.body.copyWith(color: AppColors.lightBeige),
               ),
               const SizedBox(height: 25),

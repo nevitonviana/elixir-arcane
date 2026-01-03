@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:mobx/mobx.dart';
 
@@ -70,6 +68,11 @@ abstract class HomeControllerBase with Store {
         break;
       case 'delete':
         listReceipts.remove(recipe);
+        break;
+      case 'update':
+        listReceipts.removeWhere((element) => element.id == recipe.id);
+        listReceipts.add(recipe);
+
         break;
     }
   }

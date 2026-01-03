@@ -1,6 +1,7 @@
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:mobx/mobx.dart';
 
+import '../../core/helpers/arguments.dart';
 import '../../core/result.dart';
 import '../../core/ui/widgets/loader_and_message.dart';
 import '../../models/recipe_model.dart';
@@ -23,7 +24,7 @@ abstract class DetailDrinkControllerBase with Store {
       case Success<Unit>():
         LoaderAndMessage.messageInfo("Drink deletado com sucesso!");
         Modular.to.pop();
-        Modular.to.pop(recipe);
+        Modular.to.pop(Arguments.updateList(recipe: recipe, action: 'delete'));
         break;
       case Failure<Unit>():
         LoaderAndMessage.messageError(result.exception.toString());

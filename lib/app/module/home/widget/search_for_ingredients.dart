@@ -41,7 +41,7 @@ class _SearchForIngredientsState extends State<SearchForIngredients> {
               }
               Modular.to.popAndPushNamed(
                 Constants.SEARCHRESULTS,
-                arguments: Arguments(ingredientsSearch: _ingredients),
+                arguments: Arguments.searchDrinks(ingredientsSearch: _ingredients),
               );
             },
             icon: const Icon(Icons.search_rounded, size: 35),

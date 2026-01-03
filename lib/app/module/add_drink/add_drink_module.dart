@@ -15,6 +15,9 @@ class AddDrinkModule extends Module {
 
   @override
   void routes(r) {
-    r.child(Modular.initialRoute, child: (context) => const AddDrinkPage());
+    r.child(
+      Modular.initialRoute,
+      child: (context) => AddDrinkPage(recipeModel: r.args.data),
+    );
   }
 }

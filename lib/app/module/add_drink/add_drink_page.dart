@@ -10,13 +10,17 @@ import '../../core/ui/themes/colors.dart';
 import '../../core/ui/themes/text_styles.dart';
 import '../../core/ui/widgets/button_custom.dart';
 import '../../core/ui/widgets/loader_and_message.dart';
+import '../../models/recipe_model.dart';
 import '../home/widget/text_field_custom.dart';
 import 'add_drink_controller.dart';
 import 'widget/add_text_field.dart';
 import 'widget/good_practices.dart';
 
 class AddDrinkPage extends StatefulWidget {
-  const AddDrinkPage({super.key});
+  const AddDrinkPage({super.key, RecipeModel? recipeModel})
+    : _recipeModel = recipeModel;
+
+  final RecipeModel? _recipeModel;
 
   @override
   State<AddDrinkPage> createState() => _AddDrinksState();
@@ -31,8 +35,27 @@ class _AddDrinksState extends State<AddDrinkPage> {
   final _formKey = GlobalKey<FormState>();
 
   List<String> ingredients = [];
-
   XFile? image;
+
+  bool get isEdit => widget._recipeModel != null;
+
+  @override
+  void initState() {
+    super.initState();
+    print('verificando se é edição');
+    print('${widget._recipeModel}');
+    if (widget._recipeModel != null) {
+      _loadRecipeData(widget._recipeModel!);
+    }
+  }
+
+  void _loadRecipeData(RecipeModel recipe) {
+    _nameTextEdi.text = recipe.name;
+    _preparationMethodTextEdi.text = recipe.preparationMethod ?? '';
+    _linkImageTextEdi.text = recipe.image; // URL da imagem
+    _decorationTextEdi.text = recipe.decoration ?? '';
+    ingredients = List.from(recipe.ingredients);
+  }
 
   @override
   void dispose() {
@@ -48,7 +71,7 @@ class _AddDrinksState extends State<AddDrinkPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Adicionar Drink',
+          isEdit ? 'Editar Drink' : 'Adicionar Drink',
           style: AppTextStyles.titleH2.copyWith(color: AppColors.accent),
           textAlign: TextAlign.center,
         ),
@@ -110,6 +133,7 @@ class _AddDrinksState extends State<AddDrinkPage> {
               ),
 
               AddTextField(
+                initialIngredients: widget._recipeModel?.ingredients,
                 onIngredientsChanged: (newIngredients) {
                   ingredients = newIngredients;
                 },
@@ -134,13 +158,25 @@ class _AddDrinksState extends State<AddDrinkPage> {
                   backgroundColor: AppColors.secondaryColor,
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
-                      _addDrinkController.addDrink(
-                        ingredients: ingredients,
-                        name: _nameTextEdi.text,
-                        image: image?.path,
-                        decoration: _decorationTextEdi.text,
-                        preparationMethod: _preparationMethodTextEdi.text,
-                      );
+                      if (isEdit == false) {
+                        _addDrinkController.addDrink(
+                          ingredients: ingredients,
+                          name: _nameTextEdi.text,
+                          image: _linkImageTextEdi.text,
+                          decoration: _decorationTextEdi.text,
+                          preparationMethod: _preparationMethodTextEdi.text,
+                        );
+                      } else {
+                        _addDrinkController.updateDrink(
+                          widget._recipeModel!.copyWith(
+                            name: _nameTextEdi.text,
+                            ingredients: ingredients,
+                            image: _linkImageTextEdi.text,
+                            decoration: _decorationTextEdi.text,
+                            preparationMethod: _preparationMethodTextEdi.text,
+                          ),
+                        );
+                      }
                     }
                   },
                 ),

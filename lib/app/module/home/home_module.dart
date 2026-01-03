@@ -13,14 +13,17 @@ class HomeModule extends Module {
   }
 
   @override
-  List<Module> get imports => [
-    AppModule()
-  ];
+  List<Module> get imports => [AppModule()];
 
   @override
   void routes(r) {
-    r.child(Modular.initialRoute, child: (context) => const HomePage());
-    r.child(Constants.SEARCHRFORINGREDIENTS, child: (context) => const SearchForIngredients(),
+    r.child(
+      Modular.initialRoute,
+      child: (context) => HomePage(recipeUpdate: r.args.data),
+    );
+    r.child(
+      Constants.SEARCHRFORINGREDIENTS,
+      child: (context) => const SearchForIngredients(),
     );
   }
 }

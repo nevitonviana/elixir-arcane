@@ -14,7 +14,9 @@ import 'widget/drawer_custom.dart';
 import 'widget/text_field_custom.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, this.recipeUpdate});
+
+  final Arguments? recipeUpdate;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -49,10 +51,15 @@ class _HomePageState extends State<HomePage> {
       floatingActionButton: FloatingActionButton(
         backgroundColor: AppColors.secondaryAccentColor,
         onPressed: () async {
-        final result = await  Navigator.of(context).pushNamed(Constants.ADDDRINKS);
-        if (result != null) {
-          _homeController.updateList(recipe: result as RecipeModel, action: 'add');
-        }
+          final result = await Navigator.of(
+            context,
+          ).pushNamed(Constants.ADDDRINKS);
+          if (result != null) {
+            _homeController.updateList(
+              recipe: result as RecipeModel,
+              action: 'add',
+            );
+          }
         },
         child: const Icon(Icons.add, size: 35),
       ),
@@ -69,7 +76,9 @@ class _HomePageState extends State<HomePage> {
                 if (_searchTextEdi.text.isNotEmpty && isSearch) {
                   Modular.to.pushNamed(
                     Constants.SEARCHRESULTS,
-                    arguments: Arguments(search: _searchTextEdi.text),
+                    arguments: Arguments.searchDrinks(
+                      search: _searchTextEdi.text,
+                    ),
                   );
                   _searchTextEdi.clear();
                 }
@@ -124,16 +133,24 @@ class _HomePageState extends State<HomePage> {
                         final drink = _homeController.listReceipts[index];
                         return CardCustom(
                           onTap: () async {
-                            final result = await Navigator.of(context)
-                                .pushNamed(
-                                  Constants.DETAILDRINK,
-                                  arguments: drink,
-                                );
+                            final result =
+                                await Navigator.of(context).pushNamed(
+                                      Constants.DETAILDRINK,
+                                      arguments: drink,
+                                    )
+                                    as Arguments?;
                             if (result != null) {
-                              _homeController.updateList(
-                                recipe: result as RecipeModel,
-                                action: 'delete',
-                              );
+                              if (result.action == 'update') {
+                                _homeController.updateList(
+                                  recipe: result.recipe!,
+                                  action: 'update',
+                                );
+                              } else if (result.action == 'delete') {
+                                _homeController.updateList(
+                                  recipe: result.recipe!,
+                                  action: 'delete',
+                                );
+                              }
                             }
                           },
                           imageUrl: drink.image,
