@@ -35,7 +35,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   flutter_modular: ^6.4.1
-  mobx: ^2.5.0
+  mobx: ^2.6.0
   flutter_mobx: ^2.3.0
   firebase_core: ^4.3.0
   firebase_auth: ^6.1.3
@@ -56,11 +56,12 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
-  mobx_codegen: ^2.7.4
+  mobx_codegen: ^2.7.5
   build_runner: ^2.10.4
   mocktail: ^1.0.4
-  fake_cloud_firestore: ^4.0.0
-
+  fake_cloud_firestore: ^4.0.1
+  flutter_native_splash: ^2.4.7
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -77,6 +78,25 @@ flutter:
   assets:
       - assets/images/
   #   - images/a_dot_ham.jpeg
+
+flutter_native_splash:
+  color: "#221533" # Cor de fundo da splash
+  image: assets/images/logo1024.png # Caminho da imagem
+
+  android_12:
+    color: "#221533"
+    image: assets/images/logo1024.png
+
+  web: false # desativa splash na web
+
+
+flutter_launcher_icons:
+  android: "ic_launcher"
+  image_path: "assets/images/iconLogo.png"
+  adaptive_icon_background: "#221533"
+
+
+
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
