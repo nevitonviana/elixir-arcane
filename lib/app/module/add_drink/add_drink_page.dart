@@ -42,8 +42,6 @@ class _AddDrinksState extends State<AddDrinkPage> {
   @override
   void initState() {
     super.initState();
-    print('verificando se é edição');
-    print('${widget._recipeModel}');
     if (widget._recipeModel != null) {
       _loadRecipeData(widget._recipeModel!);
     }

@@ -10,6 +10,7 @@ class AppWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       builder: EasyLoading.init(),
       title: 'Elixir Arcane',
       theme: AppThema.theme,

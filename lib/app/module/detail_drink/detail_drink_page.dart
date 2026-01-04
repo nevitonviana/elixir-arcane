@@ -45,12 +45,9 @@ class _DetailDrinkPageState extends State<DetailDrinkPage> {
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
-            print('voltar');
             if (_recipeModel == widget._recipeModel) {
-              print('voltar sem mudar');
               Navigator.of(context).pop();
             } else {
-              print('voltar com mudar');
               Navigator.of(context).pop(
                 Arguments.updateList(recipe: _recipeModel, action: 'update'),
               );
